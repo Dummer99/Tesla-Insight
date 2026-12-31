@@ -1,0 +1,166 @@
+[
+ {
+  "name": "pc-overview",
+  "url": "tesla-insight-v3.html?mode=pc&theme=dark&chrome=0",
+  "width": 1440,
+  "height": 1000,
+  "out": "screenshots/pc-overview.png",
+  "loadWait": 2400
+ },
+ {
+  "name": "pc-overview-light",
+  "url": "tesla-insight-v3.html?mode=pc&theme=light&chrome=0",
+  "width": 1440,
+  "height": 1000,
+  "out": "screenshots/pc-overview-light.png",
+  "loadWait": 2400
+ },
+ {
+  "name": "pc-drives",
+  "url": "tesla-insight-v3.html?mode=pc&theme=dark&chrome=0&screen=drives",
+  "width": 1440,
+  "height": 1000,
+  "out": "screenshots/pc-drives.png",
+  "loadWait": 2400
+ },
+ {
+  "name": "pc-charging",
+  "url": "tesla-insight-v3.html?mode=pc&theme=dark&chrome=0&screen=charging",
+  "width": 1440,
+  "height": 1000,
+  "out": "screenshots/pc-charging.png",
+  "loadWait": 2400
+ },
+ {
+  "name": "pc-battery",
+  "url": "tesla-insight-v3.html?mode=pc&theme=dark&chrome=0&screen=battery",
+  "width": 1440,
+  "height": 1000,
+  "out": "screenshots/pc-battery.png",
+  "loadWait": 2400
+ },
+ {
+  "name": "pc-stats",
+  "url": "tesla-insight-v3.html?mode=pc&theme=dark&chrome=0&screen=stats",
+  "width": 1440,
+  "height": 1000,
+  "out": "screenshots/pc-stats.png",
+  "loadWait": 2400
+ },
+ {
+  "name": "pc-settings",
+  "url": "tesla-insight-v3.html?mode=pc&theme=dark&chrome=0&screen=settings",
+  "width": 1440,
+  "height": 1000,
+  "out": "screenshots/pc-settings.png",
+  "loadWait": 2400
+ },
+ {
+  "name": "pc-vehicle",
+  "url": "tesla-insight-v3.html?mode=pc&theme=dark&chrome=0&screen=vehicle",
+  "width": 1440,
+  "height": 1000,
+  "out": "screenshots/pc-vehicle.png",
+  "loadWait": 2400
+ },
+ {
+  "name": "app-overview",
+  "url": "tesla-insight-v3.html?mode=app&theme=dark&chrome=0",
+  "width": 1200,
+  "height": 1000,
+  "out": "screenshots/app-overview.png",
+  "selector": ".device",
+  "scale": 2,
+  "loadWait": 2400
+ },
+ {
+  "name": "app-overview-light",
+  "url": "tesla-insight-v3.html?mode=app&theme=light&chrome=0",
+  "width": 1200,
+  "height": 1000,
+  "out": "screenshots/app-overview-light.png",
+  "selector": ".device",
+  "scale": 2,
+  "loadWait": 2400
+ },
+ {
+  "name": "app-drives",
+  "url": "tesla-insight-v3.html?mode=app&theme=dark&chrome=0&screen=drives",
+  "width": 1200,
+  "height": 1000,
+  "out": "screenshots/app-drives.png",
+  "selector": ".device",
+  "scale": 2,
+  "loadWait": 2400
+ },
+ {
+  "name": "app-drives-detail",
+  "url": "tesla-insight-v3.html?mode=app&theme=dark&chrome=0&screen=drives&detail=1",
+  "width": 1200,
+  "height": 1000,
+  "out": "screenshots/app-drives-detail.png",
+  "selector": ".device",
+  "scale": 2,
+  "loadWait": 2400
+ },
+ {
+  "name": "app-charging",
+  "url": "tesla-insight-v3.html?mode=app&theme=dark&chrome=0&screen=charging",
+  "width": 1200,
+  "height": 1000,
+  "out": "screenshots/app-charging.png",
+  "selector": ".device",
+  "scale": 2,
+  "loadWait": 2400
+ },
+ {
+  "name": "app-charging-detail",
+  "url": "tesla-insight-v3.html?mode=app&theme=dark&chrome=0&screen=charging&detail=1",
+  "width": 1200,
+  "height": 1000,
+  "out": "screenshots/app-charging-detail.png",
+  "selector": ".device",
+  "scale": 2,
+  "loadWait": 2400
+ },
+ {
+  "name": "app-battery",
+  "url": "tesla-insight-v3.html?mode=app&theme=dark&chrome=0&screen=battery",
+  "width": 1200,
+  "height": 1000,
+  "out": "screenshots/app-battery.png",
+  "selector": ".device",
+  "scale": 2,
+  "loadWait": 2400
+ },
+ {
+  "name": "app-stats",
+  "url": "tesla-insight-v3.html?mode=app&theme=dark&chrome=0&screen=stats",
+  "width": 1200,
+  "height": 1000,
+  "out": "screenshots/app-stats.png",
+  "selector": ".device",
+  "scale": 2,
+  "loadWait": 2400
+ },
+ {
+  "name": "app-vehicle",
+  "url": "tesla-insight-v3.html?mode=app&theme=dark&chrome=0&screen=vehicle",
+  "width": 1200,
+  "height": 1000,
+  "out": "screenshots/app-vehicle.png",
+  "selector": ".device",
+  "scale": 2,
+  "loadWait": 2400
+ },
+ {
+  "name": "app-settings",
+  "url": "tesla-insight-v3.html?mode=app&theme=dark&chrome=0&screen=settings",
+  "width": 1200,
+  "height": 1000,
+  "out": "screenshots/app-settings.png",
+  "selector": ".device",
+  "scale": 2,
+  "loadWait": 2400
+ }
+]

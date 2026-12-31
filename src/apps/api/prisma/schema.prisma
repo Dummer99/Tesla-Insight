@@ -1,0 +1,253 @@
+// Tesla Insight —— app schema 基线（规范 §5.4.4 / 附录 B）
+// 本文件只允许映射本项目自建的 app schema；禁止映射 TeslaMate 的 public / private 表（红线 9）。
+// 当前阶段（阶段 0）无业务模型，仅保留基线；app 业务表在阶段 1/2 随模块迁移加入。
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+  runtime      = "nodejs"
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["app"]
+}
+
+/// 充电费用手工覆盖（app 自有；不写 TeslaMate public 表，charging_process_id 为逻辑关联，不加外键）
+model ChargeCostOverride {
+  chargingProcessId Int      @id @map("charging_process_id")
+  totalCost         Decimal  @map("total_cost") @db.Decimal(10, 4)
+  unitPrice         Decimal? @map("unit_price") @db.Decimal(10, 4)
+  note              String?  @db.VarChar(255)
+  source            String   @default("manual") @db.VarChar(32)
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("charge_cost_overrides")
+  @@schema("app")
+}
+
+/// 电池健康快照（每次充电结束落一条；SOC ≥ 95 的样本用于 SOH，ΔSOC ≥ 30% 的样本用于容量估算）
+model BatterySnapshot {
+  id                Int      @id @default(autoincrement())
+  carId             Int      @map("car_id")
+  capturedAt        DateTime @map("captured_at") @db.Timestamptz(6)
+  soc               Int?     @db.SmallInt
+  ratedRangeKm      Decimal? @map("rated_range_km") @db.Decimal(6, 2)
+  capacityEst       Decimal? @map("capacity_est") @db.Decimal(6, 2)
+  chargingProcessId Int?     @map("charging_process_id")
+  source            String   @default("charge_end") @db.VarChar(32)
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@unique([carId, chargingProcessId])
+  @@index([carId, capturedAt])
+  @@map("battery_snapshots")
+  @@schema("app")
+}
+
+/// 车辆标称参数（app 侧可配置：标称额定续航、新车可用容量；TeslaMate car_settings 只读为空时在此补齐）
+model CarProfile {
+  carId               Int      @id @map("car_id")
+  nominalRatedRangeKm Decimal? @map("nominal_rated_range_km") @db.Decimal(6, 2)
+  usableKwhNew        Decimal? @map("usable_kwh_new") @db.Decimal(5, 2)
+  note                String?  @db.VarChar(255)
+  updatedAt           DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("car_profiles")
+  @@schema("app")
+}
+
+/// 远程命令审计日志（P2）：每次命令尝试（含被拒绝）均留痕
+model CommandLog {
+  id         Int      @id @default(autoincrement())
+  requestId  String   @map("request_id") @db.VarChar(64)
+  carId      Int      @map("car_id")
+  command    String   @db.VarChar(32)
+  params     Json?    @db.JsonB
+  result     String   @db.VarChar(16)
+  errorCode  String?  @map("error_code") @db.VarChar(64)
+  durationMs Int?     @map("duration_ms")
+  actor      String   @default("local") @db.VarChar(64)
+  sourceIp   String?  @map("source_ip") @db.VarChar(64)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([carId, createdAt])
+  @@map("command_logs")
+  @@schema("app")
+}
+
+/// 告警规则（P2）：threshold / channels 为 JSON，缺省使用代码内默认阈值
+model AlertRule {
+  code      String   @id @db.VarChar(48)
+  enabled   Boolean  @default(true)
+  threshold Json?    @db.JsonB
+  channels  Json?    @db.JsonB
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("alert_rules")
+  @@schema("app")
+}
+
+/// 告警记录（P2）
+model Alert {
+  id             Int       @id @default(autoincrement())
+  ruleCode       String    @map("rule_code") @db.VarChar(48)
+  carId          Int       @map("car_id")
+  severity       String    @default("warn") @db.VarChar(16)
+  message        String    @db.VarChar(255)
+  payload        Json?     @db.JsonB
+  triggeredAt    DateTime  @map("triggered_at") @db.Timestamptz(6)
+  acknowledgedAt DateTime? @map("acknowledged_at") @db.Timestamptz(6)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([carId, triggeredAt])
+  @@index([carId, ruleCode, triggeredAt])
+  @@map("alerts")
+  @@schema("app")
+}
+
+/// 保养 / 保险 / 年检记录（P2，手工录入）
+model MaintenanceRecord {
+  id           Int       @id @default(autoincrement())
+  carId        Int       @map("car_id")
+  type         String    @db.VarChar(32)
+  title        String    @db.VarChar(128)
+  odometerKm   Decimal?  @map("odometer_km") @db.Decimal(10, 1)
+  performedAt  DateTime? @map("performed_at") @db.Timestamptz(6)
+  dueAt        DateTime? @map("due_at") @db.Timestamptz(6)
+  dueOdometerKm Decimal? @map("due_odometer_km") @db.Decimal(10, 1)
+  costYuan     Decimal?  @map("cost_yuan") @db.Decimal(10, 2)
+  note         String?   @db.VarChar(255)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([carId])
+  @@map("maintenance_records")
+  @@schema("app")
+}
+
+/// 应用自有的地理围栏与电价配置（ADR-0008；public.geofences 只读，不使用）
+model ChargingGeofence {
+  id          Int       @id @default(autoincrement())
+  name        String    @db.VarChar(128)
+  latitude    Decimal   @db.Decimal(8, 6)
+  longitude   Decimal   @db.Decimal(9, 6)
+  radiusM     Int       @default(200) @map("radius_m")
+  costPerUnit Decimal?  @map("cost_per_unit") @db.Decimal(9, 4)
+  sessionFee  Decimal?  @map("session_fee") @db.Decimal(14, 2)
+  billingType String    @default("per_kwh") @map("billing_type") @db.VarChar(16)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  touRates    TouRate[]
+
+  @@map("charging_geofences")
+  @@schema("app")
+}
+
+/// 应用自有的分时电价规则（geofenceId 为空 = 全局规则；小时为 Asia/Shanghai 本地 [start, end)）
+model TouRate {
+  id          Int               @id @default(autoincrement())
+  geofenceId  Int?              @map("geofence_id")
+  geofence    ChargingGeofence? @relation(fields: [geofenceId], references: [id], onDelete: Cascade)
+  hourStart   Int               @map("hour_start") @db.SmallInt
+  hourEnd     Int               @map("hour_end") @db.SmallInt
+  rate        Decimal           @db.Decimal(10, 4)
+  weekdayMask Int               @default(127) @map("weekday_mask") @db.SmallInt
+  applyToDc   Boolean           @default(true) @map("apply_to_dc")
+  label       String?           @db.VarChar(16)
+  createdAt   DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([geofenceId])
+  @@map("tou_rates")
+  @@schema("app")
+}
+
+/// 充电计费全局设置（单行）：默认电价（元/kWh），null 表示未设置
+model ChargingSettings {
+  id          Boolean  @id @default(true)
+  defaultRate Decimal? @map("default_rate") @db.Decimal(10, 4)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("charging_settings")
+  @@schema("app")
+}
+
+/// 行程标注（app 自有；drive_id 为逻辑关联 public.drives，不加外键）：标签数组 + 备注
+model DriveAnnotation {
+  driveId   Int      @id @map("drive_id")
+  tags      String[] @default([])
+  note      String?  @db.VarChar(255)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("drive_annotations")
+  @@schema("app")
+}
+
+/// 物化快照：按日聚合（来源：只读 SQL 聚合，由同步任务刷新；ADR-0015）
+model MvDailyStat {
+  carId           Int      @map("car_id")
+  day             String   @db.VarChar(10)
+  trips           Int      @default(0)
+  distanceKm      Float    @default(0) @map("distance_km")
+  driveMinutes    Int      @default(0) @map("drive_minutes")
+  chargeCount     Int      @default(0) @map("charge_count")
+  chargeEnergyKwh Float    @default(0) @map("charge_energy_kwh")
+  dcCount         Int      @default(0) @map("dc_count")
+  refreshedAt     DateTime @map("refreshed_at") @db.Timestamptz(6)
+
+  @@id([carId, day])
+  @@map("mv_daily_stats")
+  @@schema("app")
+}
+
+/// 物化快照：按日 × 小时聚合（行程 + 充电，Asia/Shanghai）
+model MvHourlyStat {
+  carId           Int      @map("car_id")
+  day             String   @db.VarChar(10)
+  hour            Int      @db.SmallInt
+  tripCount       Int      @default(0) @map("trip_count")
+  distanceKm      Float    @default(0) @map("distance_km")
+  chargeCount     Int      @default(0) @map("charge_count")
+  chargeEnergyKwh Float    @default(0) @map("charge_energy_kwh")
+  refreshedAt     DateTime @map("refreshed_at") @db.Timestamptz(6)
+
+  @@id([carId, day, hour])
+  @@map("mv_hourly_stats")
+  @@schema("app")
+}
+
+/// 行程轨迹预计算快照（ADR-0015）：按签名命中直接返回，免去远程 positions 明细拉取
+model DriveTrack {
+  driveId    Int      @id @map("drive_id")
+  carId      Int      @map("car_id")
+  signature  String   @db.VarChar(160)
+  payload    Json     @db.JsonB
+  computedAt DateTime @default(now()) @map("computed_at") @db.Timestamptz(6)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([carId])
+  @@map("drive_tracks")
+  @@schema("app")
+}
+
+/// 同步任务状态（物化快照刷新 / 电池快照 / 告警评估等）
+model SyncState {
+  key           String    @id @db.VarChar(96)
+  task          String    @db.VarChar(48)
+  carId         Int?      @map("car_id")
+  status        String    @db.VarChar(16)
+  message       String?   @db.VarChar(255)
+  durationMs    Int?      @map("duration_ms")
+  cursor        String?   @db.VarChar(128)
+  lastSuccessAt DateTime? @map("last_success_at") @db.Timestamptz(6)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([carId, task])
+  @@map("sync_state")
+  @@schema("app")
+}

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tesla Insight V3 · 车主数据洞察 · UI 原型</title>
+<meta name="description" content="Tesla Insight V3 高保真 UI 原型：Obsidian Minimal 设计语言，支持 PC 与 App 双端。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body class="mode-pc theme-dark">
+<!--__SPRITE__-->
+
+<button class="demo-toggle" id="demoToggle" aria-expanded="false"><i></i>演示控制</button>
+<div class="demo" id="demoBar">
+  <div class="demo-brand"><i></i>V3 PROTOTYPE</div>
+  <span class="demo-sep"></span>
+  <div class="demo-group">
+    <label>设备</label>
+    <div class="demo-seg" id="segMode" role="group" aria-label="设备视图">
+      <button data-mode="pc" class="on">PC</button>
+      <button data-mode="app">App</button>
+    </div>
+  </div>
+  <div class="demo-group">
+    <label>主题</label>
+    <div class="demo-seg" id="segTheme" role="group" aria-label="主题">
+      <button data-theme="dark" class="on">深色</button>
+      <button data-theme="light">浅色</button>
+    </div>
+  </div>
+  <div class="demo-group">
+    <label>状态</label>
+    <div class="demo-seg" id="segDemo" role="group" aria-label="状态演示">
+      <button data-demo="normal" class="on">正常</button>
+      <button data-demo="skeleton">骨架</button>
+      <button data-demo="empty">空态</button>
+      <button data-demo="error">错误</button>
+    </div>
+  </div>
+</div>
+
+<div class="stage">
+ <div class="phone-shell" id="phoneShell">
+  <div class="device">
+   <div class="phone">
+    <div class="island"></div>
+    <div class="statusbar">
+      <span>02:52</span>
+      <div class="sb-right">
+        <svg class="sb-signal" width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="5.5" width="3" height="6.5" rx="1"/><rect x="9" y="3" width="3" height="9" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1" opacity=".35"/></svg>
+        <svg class="ic" style="width:15px;height:15px;stroke-width:1.9"><use href="#i-wifi"/></svg>
+        <svg width="24" height="12" viewBox="0 0 24 12"><rect x=".6" y=".6" width="19" height="10.8" rx="3.2" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.2" y="2.2" width="14" height="7.6" rx="1.9" fill="currentColor"/><path d="M21.5 4v4c1-.3 1.6-1 1.6-2s-.6-1.7-1.6-2z" fill="currentColor" opacity=".45"/></svg>
+      </div>
+    </div>
+
+    <div class="app">
+      <!-- ================= 侧边栏（PC） ================= -->
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M2.6 5.4 12 2l9.4 3.4-.9 2.9L12 5.2 3.5 8.3 2.6 5.4z"/><path d="M9.5 7.3h5L13.2 21.5h-2.4L9.5 7.3z"/></svg></span>
+          <div class="brand-text">
+            <div class="brand-name">TESLA<em>INSIGHT</em></div>
+            <div class="brand-sub">个人车主数据中心</div>
+          </div>
+        </div>
+
+        <button class="side-car" data-screen="vehicle" title="车辆">
+          <span class="car-badge">M3</span>
+          <span class="side-car-info"><b>Model 3</b><span>RWD · 19,840 km</span></span>
+        </button>
+
+        <div class="nav-label">数据</div>
+        <nav class="nav" aria-label="主导航">
+          <button class="nav-item on" data-screen="overview" title="总览"><svg class="ic"><use href="#i-grid"/></svg><span>总览</span></button>
+          <button class="nav-item" data-screen="drives" title="行程"><svg class="ic"><use href="#i-route"/></svg><span>行程</span></button>
+          <button class="nav-item" data-screen="charging" title="充电"><svg class="ic"><use href="#i-bolt"/></svg><span>充电</span></button>
+          <button class="nav-item" data-screen="battery" title="电池"><svg class="ic"><use href="#i-battery"/></svg><span>电池</span></button>
+          <button class="nav-item" data-screen="stats" title="统计"><svg class="ic"><use href="#i-stats"/></svg><span>统计</span></button>
+        </nav>
+
+        <div class="nav-label">系统</div>
+        <nav class="nav" aria-label="系统导航">
+          <button class="nav-item" data-screen="vehicle" title="车辆"><svg class="ic"><use href="#i-car"/></svg><span>车辆</span></button>
+          <button class="nav-item" data-screen="settings" title="设置"><svg class="ic"><use href="#i-settings"/></svg><span>设置</span><em class="badge">2</em></button>
+        </nav>
+
+        <div class="side-foot">
+          <div class="side-status"><i class="pulse-dot"></i>TeslaMate 已连接</div>
+          <p><b>v1.14.0</b> · 22 张表<br>240,518 条采样 · 02:52 同步</p>
+        </div>
+      </aside>
+
+      <!-- ================= 内容区 ================= -->
+      <main class="content" id="content">
+        <header class="topbar">
+          <button class="back-btn" id="backBtn" aria-label="返回"><svg class="ic"><use href="#i-arrow-l"/></svg></button>
+          <div class="topbar-brand">
+            <span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M2.6 5.4 12 2l9.4 3.4-.9 2.9L12 5.2 3.5 8.3 2.6 5.4z"/><path d="M9.5 7.3h5L13.2 21.5h-2.4L9.5 7.3z"/></svg></span>
+            <span class="brand-name">TESLA<em>INSIGHT</em></span>
+          </div>
+          <div class="topbar-title">
+            <h1 id="pageTitle">总览</h1>
+            <p class="topbar-sub" id="pageSub">示例市 · 高新区 · 示范路 · 更新于 02:52</p>
+          </div>
+          <div class="topbar-actions">
+            <button class="sync-chip" id="syncBtn" aria-live="polite"><i></i><span class="sync-long" id="syncText">已同步 · 2 分钟前</span><span class="sync-short" id="syncShort">02:52</span></button>
+            <button class="icon-btn mobile-only" data-screen="settings" aria-label="设置" title="设置"><svg class="ic"><use href="#i-settings"/></svg></button>
+          </div>
+        </header>
+
+        <div class="state-view" id="stateView" aria-live="polite"></div>
+
+        <div class="scroller" id="scroller">
+         <div class="scroller-inner">
+
+<!-- ==================== 总览 ==================== -->
+<section class="screen on" id="s-overview" role="region" aria-label="总览">
+  <div class="m-head"><div class="eyebrow">Overview · 12.30</div><h1>总览</h1><p>示例市 · 高新区 · 示范路 · 更新于 02:52</p></div>
+  <div class="grid">
+    <div class="alert-strip">
+      <div class="alert-lead"><svg class="ic"><use href="#i-alert"/></svg>3 项数据待处理</div>
+      <div class="alert-items">
+        <span class="tag warn"><i></i>1 条充电记录未闭环</span>
+        <span class="tag warn"><i></i>分时电价未配置</span>
+        <span class="tag info"><i></i>SOH 样本仅 3 次</span>
+      </div>
+      <button class="card-link alert-link" data-screen="settings">去处理 <svg class="ic"><use href="#i-arrow-r"/></svg></button>
+    </div>
+
+    <div class="card hero c8">
+      <div class="hero-top">
+        <div class="ring">
+          <svg viewBox="0 0 164 164" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FF5A5F"/><stop offset="55%" stop-color="#E82127"/><stop offset="100%" stop-color="#B31419"/>
+              </linearGradient>
+            </defs>
+            <circle cx="82" cy="82" r="72" fill="none" stroke="var(--inset-2)" stroke-width="7"/>
+            <circle class="ring-arc" cx="82" cy="82" r="72" fill="none" stroke="url(#ringGrad)" stroke-width="7" stroke-linecap="round" stroke-dasharray="452.39" stroke-dashoffset="0"/>
+          </svg>
+          <div class="ring-center"><div><b>100<span>%</span></b><small>SOC</small></div></div>
+        </div>
+        <div class="hero-main">
+          <div class="hero-value">458.7<small>km</small></div>
+          <p class="hero-meta">额定续航 · 02:49 充至 100%</p>
+          <div class="tag-row">
+            <span class="tag"><i></i>已锁车 · 停放中</span>
+            <span class="tag plain"><svg class="ic"><use href="#i-thermo"/></svg>车外 8.5 °C</span>
+            <span class="tag plain"><svg class="ic"><use href="#i-pin"/></svg>示范路</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <div class="hero-stats">
+          <div><label>今日里程</label><strong>4.3<span>km</span></strong></div>
+          <div><label>近 7 日</label><strong>246.8<span>km</span></strong></div>
+          <div><label>近 14 日</label><strong>587.6<span>km</span></strong></div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn primary" data-action="refresh"><svg class="ic"><use href="#i-refresh"/></svg>刷新状态</button>
+          <button class="btn" data-action="climate"><svg class="ic"><use href="#i-wind"/></svg>开启空调</button>
+          <button class="btn ghost" data-screen="vehicle"><svg class="ic"><use href="#i-pin"/></svg>车辆位置</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card rc-card c4">
+      <div class="card-hd">
+        <h3>最近充电</h3>
+        <button class="card-link" data-screen="charging">全部 5 次 <svg class="ic"><use href="#i-chev-r"/></svg></button>
+      </div>
+      <div class="rc-value"><b>6.36</b><span>kWh</span><span class="tag"><i></i>交流 · 6.2 kW</span></div>
+      <p class="rc-meta">12/30 01:47 – 02:49 · 示例东街</p>
+      <div class="rc-bar">
+        <div class="bar-labels"><span>90%</span><span>100%</span></div>
+        <div class="battery-bar"><i style="width:100%"></i></div>
+      </div>
+      <div class="rows">
+        <div class="row"><span>充电时长</span><b>62 分钟</b></div>
+        <div class="row"><span>充入续航</span><b>45.9 km</b></div>
+        <div class="row"><span>损耗估算</span><b>3.4%</b></div>
+      </div>
+    </div>
+
+    <div class="card tile c3">
+      <div class="lbl">近 14 日里程</div>
+      <div class="num">587.6<span>km</span></div>
+      <div class="sub">65 段行程 · 28.3 小时</div>
+    </div>
+    <div class="card tile c3">
+      <div class="lbl">平均能耗</div>
+      <div class="num">171<span>Wh/km</span></div>
+      <div class="sub">100.41 kWh ÷ 587.6 km</div>
+    </div>
+    <div class="card tile c3">
+      <div class="lbl">累计爬升</div>
+      <div class="num">3,488<span>m</span></div>
+      <div class="sub">下降 3,608 m</div>
+    </div>
+    <div class="card tile c3">
+      <div class="lbl">平均时速</div>
+      <div class="num">21.7<span>km/h</span></div>
+      <div class="sub">城市短途通勤</div>
+    </div>
+
+    <div class="card c8">
+      <div class="card-hd">
+        <h3>近 7 日行驶里程</h3>
+        <span class="card-meta">日均 35.3 km</span>
+      </div>
+      <div class="chart" data-chart="bars" data-h="200"
+           data-values="33.4,38.9,48.5,52.7,34.9,34.1,4.3"
+           data-labels="12/24,12/25,12/26,12/27,12/28,12/29,12/30"
+           data-avg="35.3" data-unit="km" data-color="accent"></div>
+      <div class="legend">
+        <span><i style="background:var(--accent)"></i>单日里程</span>
+        <span><i style="background:var(--text-3)"></i>日均线 35.3</span>
+        <span class="right">悬停查看单日数值</span>
+      </div>
+    </div>
+
+    <div class="card tl-card c4">
+      <div class="card-hd"><h3>今日状态</h3><span class="card-meta">02:52 采样</span></div>
+      <div class="tl" aria-hidden="true">
+        <div class="tl-2" style="flex:20"></div>
+        <div class="tl-1" style="flex:12"></div>
+        <div class="tl-charge" style="flex:8"></div>
+        <div class="tl-1" style="flex:22"></div>
+        <div class="tl-drive" style="flex:3"></div>
+        <div class="tl-1" style="flex:16"></div>
+        <div class="tl-drive" style="flex:4"></div>
+        <div class="tl-2" style="flex:15"></div>
+      </div>
+      <div class="tl-hours"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+      <div class="tl-legend">
+        <span><i style="background:var(--accent)"></i>行驶</span>
+        <span><i style="background:var(--green)"></i>充电</span>
+        <span><i style="background:var(--tl-on)"></i>在线</span>
+        <span><i style="background:var(--tl-off)"></i>休眠</span>
+      </div>
+      <div class="rows">
+        <div class="row"><span>今日行驶</span><b>4.3 km · 14 min</b></div>
+        <div class="row"><span>今日充电</span><b>6.36 kWh</b></div>
+        <div class="row"><span>今日耗电</span><b>0.71 kWh</b></div>
+      </div>
+    </div>
+
+    <div class="card c7">
+      <div class="card-hd">
+        <h3>最近行程</h3>
+        <button class="card-link" data-screen="drives">查看全部 65 段 <svg class="ic"><use href="#i-chev-r"/></svg></button>
+      </div>
+      <button class="trip" data-goto="drives/t1">
+        <span class="t">00:28</span>
+        <span class="route"><b>示范路 <svg class="ic"><use href="#i-arrow-r"/></svg> 示例东街</b><small>4.3 km · 14 分钟 · 最高 77 km/h</small></span>
+        <span class="kpi"><b>165<span>Wh/km</span></b><small>0.71 kWh</small></span>
+      </button>
+      <button class="trip" data-goto="drives/t2">
+        <span class="t">23:38</span>
+        <span class="route"><b>示范路 <svg class="ic"><use href="#i-arrow-r"/></svg> 示范路</b><small>8.4 km · 21 分钟 · 最高 105 km/h</small></span>
+        <span class="kpi"><b>170<span>Wh/km</span></b><small>1.43 kWh</small></span>
+      </button>
+      <button class="trip" data-goto="drives/t4">
+        <span class="t">11:03</span>
+        <span class="route"><b>示范北路 <svg class="ic"><use href="#i-arrow-r"/></svg> 示范路</b><small>9.5 km · 22 分钟 · 最高 84 km/h</small></span>
+        <span class="kpi"><b>122<span>Wh/km</span></b><small>1.16 kWh</small></span>
+      </button>
+    </div>
+
+    <div class="card c5 hoverable" data-screen="vehicle">
+      <div class="card-hd"><h3>车辆</h3><span class="card-link">详情 <svg class="ic"><use href="#i-chev-r"/></svg></span></div>
+      <div class="rows">
+        <div class="row"><span>车型</span><b>Model 3 RWD</b></div>
+        <div class="row"><span>VIN</span><b>DEMO***</b></div>
+        <div class="row"><span>车机版本</span><b>2026.26.30</b></div>
+        <div class="row"><span>累计里程</span><b>19,840 km</b></div>
+        <div class="row"><span>位置</span><b>高新区 · 示范路</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 行程 ==================== -->
+<section class="screen" id="s-drives" role="region" aria-label="行程">
+  <div class="m-head"><div class="eyebrow">Drives · 65 段</div><h1>行程</h1><p>65 段 · 587.6 km · 12.17 – 12.30</p></div>
+  <div class="seg-inline" id="drvChips" role="group" aria-label="行程筛选">
+    <button class="chip on" data-filter="all">全部 <em>65</em></button>
+    <button class="chip" data-filter="today">今日 <em>1</em></button>
+    <button class="chip" data-filter="short">短途 &lt; 5 km</button>
+    <button class="chip" data-filter="uncat">未分类 <em>62</em></button>
+  </div>
+  <div class="grid">
+    <div class="card c5" id="tripListCard">
+      <div class="day-hd"><b>12 月 30 日</b><em>4.3 km</em></div>
+      <button class="trip on" data-trip="t1" data-tags="today short uncat" aria-pressed="true">
+        <span class="t">00:28</span>
+        <span class="route"><b>示范路 <svg class="ic"><use href="#i-arrow-r"/></svg> 示例东街</b><small>14 分钟 · 0.71 kWh</small></span>
+        <span class="kpi"><b>4.3<span>km</span></b><small>165 Wh/km</small></span>
+      </button>
+
+      <div class="day-hd"><b>12 月 29 日</b><em>34.1 km</em></div>
+      <button class="trip" data-trip="t2" data-tags="uncat" aria-pressed="false">
+        <span class="t">23:38</span>
+        <span class="route"><b>示范路 <svg class="ic"><use href="#i-arrow-r"/></svg> 示范路</b><small>21 分钟 · 1.43 kWh</small></span>
+        <span class="kpi"><b>8.4<span>km</span></b><small>170 Wh/km</small></span>
+      </button>
+      <button class="trip" data-trip="t3" data-tags="short uncat" aria-pressed="false">
+        <span class="t">11:40</span>
+        <span class="route"><b>示范路 <svg class="ic"><use href="#i-arrow-r"/></svg> 示范路</b><small>2 分钟 · 0.03 kWh</small></span>
+        <span class="kpi"><b>0.2<span>km</span></b><small>150 Wh/km</small></span>
+      </button>
+      <button class="trip" data-trip="t4" data-tags="uncat" aria-pressed="false">
+        <span class="t">11:03</span>
+        <span class="route"><b>示范北路 <svg class="ic"><use href="#i-arrow-r"/></svg> 示范路</b><small>22 分钟 · 1.16 kWh</small></span>
+        <span class="kpi"><b>9.5<span>km</span></b><small>122 Wh/km</small></span>
+      </button>
+      <button class="trip" data-trip="t5" data-tags="uncat" aria-pressed="false">
+        <span class="t">09:49</span>
+        <span class="route"><b>示例东街 <svg class="ic"><use href="#i-arrow-r"/></svg> 示范北路</b><small>29 分钟 · 1.69 kWh</small></span>
+        <span class="kpi"><b>11.4<span>km</span></b><small>148 Wh/km</small></span>
+      </button>
+      <button class="trip" data-trip="t6" data-tags="short uncat" aria-pressed="false">
+        <span class="t">00:17</span>
+        <span class="route"><b>示范路 <svg class="ic"><use href="#i-arrow-r"/></svg> 示例东街</b><small>14 分钟 · 0.80 kWh</small></span>
+        <span class="kpi"><b>4.4<span>km</span></b><small>182 Wh/km</small></span>
+      </button>
+
+      <div class="day-hd"><b>12 月 28 日</b><em>34.9 km</em></div>
+      <button class="trip" data-trip="t7" data-tags="uncat" aria-pressed="false">
+        <span class="t">23:40</span>
+        <span class="route"><b>示范路 <svg class="ic"><use href="#i-arrow-r"/></svg> 示范路</b><small>21 分钟 · 1.68 kWh</small></span>
+        <span class="kpi"><b>8.3<span>km</span></b><small>202 Wh/km</small></span>
+      </button>
+      <button class="trip" data-trip="t8" data-tags="short uncat" aria-pressed="false">
+        <span class="t">12:00</span>
+        <span class="route"><b>示范路 <svg class="ic"><use href="#i-arrow-r"/></svg> 示范路</b><small>2 分钟 · 0.07 kWh</small></span>
+        <span class="kpi"><b>0.3<span>km</span></b><small>233 Wh/km</small></span>
+      </button>
+      <p class="mini-note">仅列出最近 8 段，全库共 65 段 · 587.6 km。</p>
+    </div>
+
+    <article class="card c7 detail-card" id="tripDetail" aria-live="polite">
+      <div class="detail-mobile-hd">
+        <button class="detail-back" data-close-detail="trip" aria-label="返回行程列表"><svg class="ic"><use href="#i-arrow-l"/></svg></button>
+        <h4>行程详情</h4>
+      </div>
+      <div class="detail-hd">
+        <div>
+          <div class="detail-route" id="dRoute">示范路 <svg class="ic"><use href="#i-arrow-r"/></svg> 示例东街</div>
+          <div class="detail-sub" id="dSub">12 月 30 日 00:28 – 00:42 · 14 分钟</div>
+        </div>
+        <span class="tag info" id="dTag"><i></i>短途</span>
+      </div>
+      <div class="detail-metrics">
+        <div><label>距离</label><b id="dDist">4.3<span>km</span></b></div>
+        <div><label>时长</label><b id="dDur">14<span>min</span></b></div>
+        <div><label>能耗</label><b id="dEff">165<span>Wh/km</span></b></div>
+        <div><label>最高速</label><b id="dMax">77<span>km/h</span></b></div>
+        <div><label>平均速度</label><b id="dAvg">18.4<span>km/h</span></b></div>
+        <div><label>耗电</label><b id="dKwh">0.71<span>kWh</span></b></div>
+        <div><label>爬升 / 下降</label><b id="dClimb">22<span>/ 18 m</span></b></div>
+        <div><label>电量变化</label><b id="dSoc">93<span>→ 90 %</span></b></div>
+      </div>
+
+      <div class="map-box">
+        <svg viewBox="0 0 600 210" aria-label="行程轨迹示意">
+          <defs>
+            <pattern id="gridP" width="30" height="30" patternUnits="userSpaceOnUse">
+              <path d="M30 0H0v30" fill="none" style="stroke:var(--chart-grid)" stroke-width="1"/>
+            </pattern>
+            <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" style="stop-color:var(--accent-2)"/>
+              <stop offset="100%" style="stop-color:var(--accent)"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="210" fill="url(#gridP)"/>
+          <path id="dPathGlow" d="M60 172 C 110 170, 132 118, 190 112 S 272 146, 322 116 S 402 58, 470 64 S 530 90, 548 64"
+                fill="none" style="stroke:var(--accent)" stroke-opacity=".14" stroke-width="14" stroke-linecap="round"/>
+          <path id="dPath" d="M60 172 C 110 170, 132 118, 190 112 S 272 146, 322 116 S 402 58, 470 64 S 530 90, 548 64"
+                fill="none" stroke="url(#routeGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle id="dStartDot" cx="60" cy="172" r="6.5" style="fill:var(--bg-elev);stroke:var(--green)" stroke-width="3"/>
+          <circle id="dEndDot" cx="548" cy="64" r="6.5" style="fill:var(--bg-elev);stroke:var(--accent)" stroke-width="3"/>
+          <text id="dStartTxt" x="74" y="192" style="fill:var(--chart-axis)" font-size="10">起 · 示范路</text>
+          <text id="dEndTxt" x="548" y="34" style="fill:var(--chart-axis)" font-size="10" text-anchor="end">终 · 示例东街</text>
+        </svg>
+        <div class="map-tag">GPS 采样轨迹 · 示意</div>
+        <div class="map-tag right" id="dPointCount">148 个定位点</div>
+      </div>
+
+      <div class="detail-chart-hd">
+        <h4>车速曲线</h4>
+        <span class="card-meta" id="dSpeedHint">悬停查看车速</span>
+      </div>
+      <div class="chart" id="dSpeedChart" data-chart="curve" data-h="140" data-unit="km/h" data-color="blue"></div>
+      <div class="legend"><span><i style="background:var(--blue)"></i>车速</span><span id="dLegendNote">峰值 77 km/h @ 第 9 分钟</span></div>
+      <p class="mini-note" id="dNote">海拔 412 → 434 m；空调关闭；0 次急刹。</p>
+    </article>
+  </div>
+</section>

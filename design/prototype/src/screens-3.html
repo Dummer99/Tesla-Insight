@@ -1,0 +1,209 @@
+<!-- ==================== 车辆 ==================== -->
+<section class="screen" id="s-vehicle" role="region" aria-label="车辆">
+  <div class="m-head"><div class="eyebrow">Vehicle · Model 3</div><h1>车辆</h1><p>Model 3 RWD · 19,840 km</p></div>
+  <div class="grid">
+    <div class="card c5">
+      <div class="card-hd"><h3>车辆信息</h3><span class="card-meta">只读</span></div>
+      <div class="rows">
+        <div class="row"><span>车型</span><b>Model 3 RWD</b></div>
+        <div class="row"><span>VIN</span><b>DEMO***</b></div>
+        <div class="row"><span>车机版本</span><b>2026.26.30</b></div>
+        <div class="row"><span>累计里程</span><b>19,840 km</b></div>
+        <div class="row"><span>数据覆盖</span><b>14 天 · 24.0 万条</b></div>
+      </div>
+      <p class="mini-note">以上字段全部来自 TeslaMate 的 cars / car_settings / positions 表，不做任何推断。</p>
+    </div>
+
+    <div class="card c7">
+      <div class="card-hd"><h3>实时状态</h3><span class="card-meta">采样 02:52</span></div>
+      <div class="detail-metrics" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0;border-top:0;padding-top:0">
+        <div><label>电量</label><b>100<span>%</span></b></div>
+        <div><label>表显续航</label><b>458.7<span>km</span></b></div>
+        <div><label>车外温度</label><b>8.5<span>°C</span></b></div>
+      </div>
+      <div class="map-box" style="margin:16px 0 0">
+        <svg viewBox="0 0 600 180" aria-label="车辆位置示意">
+          <defs>
+            <pattern id="gridP2" width="30" height="30" patternUnits="userSpaceOnUse">
+              <path d="M30 0H0v30" fill="none" style="stroke:var(--chart-grid)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="600" height="180" fill="url(#gridP2)"/>
+          <path d="M0 118 C 90 112, 150 132, 230 120 S 380 86, 470 96 S 560 122, 600 112" fill="none" style="stroke:var(--line-2)" stroke-width="10" stroke-linecap="round"/>
+          <path d="M0 62 C 120 58, 190 76, 300 66 S 470 40, 600 48" fill="none" style="stroke:var(--line-2)" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="286" cy="118" r="22" style="fill:var(--accent)" opacity=".14"/>
+          <circle cx="286" cy="118" r="7" style="fill:var(--accent);stroke:var(--bg-elev)" stroke-width="3"/>
+        </svg>
+        <div class="map-tag bl">位置为最后一条 positions 采样 · 示意底图</div>
+      </div>
+      <div class="rows" style="margin-top:14px">
+        <div class="row"><span>状态</span><b>已锁车 · 停放中</b></div>
+        <div class="row"><span>地址</span><b>高新区 · 示范路</b></div>
+        <div class="row"><span>坐标</span><b>34.2528, 120.1651</b></div>
+      </div>
+    </div>
+
+    <div class="card c5">
+      <div class="card-hd"><h3>远程控制</h3><span class="tag warn"><i></i>需 Fleet API</span></div>
+      <p class="mini-note" style="margin-top:0;font-size:12.5px">TeslaMate 只读取数据，无法下发指令。开启空调 / 闪灯 / 鸣笛需授权 Tesla Fleet API。</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+        <button class="btn" data-action="refresh"><svg class="ic"><use href="#i-refresh"/></svg>刷新状态</button>
+        <button class="btn" data-action="fleet" aria-disabled="true" title="未授权 Fleet API"><svg class="ic"><use href="#i-wind"/></svg>开启空调</button>
+        <button class="btn" data-action="fleet" aria-disabled="true" title="未授权 Fleet API"><svg class="ic"><use href="#i-flag"/></svg>闪灯找车</button>
+      </div>
+      <button class="btn small" data-screen="settings" style="margin-top:16px">去授权 <svg class="ic"><use href="#i-arrow-r"/></svg></button>
+    </div>
+
+    <div class="card c7">
+      <div class="card-hd"><h3>数据接入</h3><span class="card-meta">2 个通道</span></div>
+      <div class="chg-row static">
+        <span class="chg-icon"><svg class="ic"><use href="#i-db"/></svg></span>
+        <span class="chg-main"><b>TeslaMate 数据库</b><small>v1.14.0 · 22 张表 · 240,518 条采样 · 02:52 同步</small></span>
+        <span class="chg-kpi"><b style="color:var(--green)">已连接</b><small>只读</small></span>
+      </div>
+      <div class="chg-row static">
+        <span class="chg-icon warn"><svg class="ic"><use href="#i-shield"/></svg></span>
+        <span class="chg-main"><b>Tesla Fleet API</b><small>用于远程控制与实时推送，需 OAuth 授权</small></span>
+        <span class="chg-kpi"><b style="color:var(--amber)">未授权</b><small>可选</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 设置 ==================== -->
+<section class="screen" id="s-settings" role="region" aria-label="设置">
+  <div class="m-head"><div class="eyebrow">Settings · System</div><h1>设置</h1><p>数据源 · 电价 · 数据质量</p></div>
+  <div class="grid">
+    <div class="card c6">
+      <div class="card-hd"><h3>数据源</h3><span class="card-meta">TeslaMate</span></div>
+      <div class="rows">
+        <div class="row"><span>连接状态</span><b style="color:var(--green)">已连接</b></div>
+        <div class="row"><span>版本</span><b>v1.14.0</b></div>
+        <div class="row"><span>表 / 采样</span><b>22 张 / 240,518 条</b></div>
+        <div class="row"><span>最后同步</span><b id="setLastSync">02:52</b></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:16px">
+        <button class="btn" data-action="test"><svg class="ic"><use href="#i-db"/></svg>测试连接</button>
+        <button class="btn" data-action="sync"><svg class="ic"><use href="#i-refresh"/></svg>立即同步</button>
+      </div>
+    </div>
+
+    <div class="card c6">
+      <div class="card-hd"><h3>同步频率</h3><span class="card-meta">后台</span></div>
+      <p class="mini-note" style="margin-top:0">TeslaMate 自身按 30 秒采样，此处控制本应用的读取频率。</p>
+      <div class="seg-inline" id="freqChips" style="margin-top:12px">
+        <button class="chip" data-freq="5">5 分钟</button>
+        <button class="chip on" data-freq="15">15 分钟</button>
+        <button class="chip" data-freq="60">1 小时</button>
+        <button class="chip" data-freq="0">手动</button>
+      </div>
+      <div class="rows">
+        <div class="row"><span>电价规则</span><b id="setTou" class="dim">未配置</b></div>
+        <div class="row"><span>标称续航</span><b>469 km</b></div>
+        <div class="row"><span>单位</span><b>km · kWh · ¥</b></div>
+      </div>
+      <button class="btn small" data-action="tou" style="margin-top:14px"><svg class="ic"><use href="#i-sliders"/></svg>配置分时电价</button>
+    </div>
+
+    <div class="card c6">
+      <div class="card-hd"><h3>数据质量</h3><span class="card-meta">4 项检查</span></div>
+      <div class="chg-row static">
+        <span class="chg-icon warn"><svg class="ic"><use href="#i-alert"/></svg></span>
+        <span class="chg-main"><b>1 条充电记录缺结束时间</b><small>12/30 00:45 起 · 无法计算电量与耗时</small></span>
+        <button class="btn small" data-action="recalc">重算</button>
+      </div>
+      <div class="chg-row static">
+        <span class="chg-icon warn"><svg class="ic"><use href="#i-file"/></svg></span>
+        <span class="chg-main"><b>续航字段稀疏</b><small>仅 2.9% 采样含 rated_battery_range_km</small></span>
+        <span class="tag warn"><i></i>观察中</span>
+      </div>
+      <div class="chg-row static">
+        <span class="chg-icon warn"><svg class="ic"><use href="#i-pin"/></svg></span>
+        <span class="chg-main"><b>地理围栏 0 条</b><small>常用地点无法自动命名，行程起终点显示为地址</small></span>
+        <button class="btn small" data-action="geofence">去添加</button>
+      </div>
+      <div class="chg-row static">
+        <span class="chg-icon"><svg class="ic"><use href="#i-check"/></svg></span>
+        <span class="chg-main"><b>电价表 0 条</b><small>费用指标暂不可用，仅展示估算</small></span>
+        <button class="btn small" data-action="tou">配置</button>
+      </div>
+    </div>
+
+    <div class="card c6">
+      <div class="card-hd"><h3>外观与偏好</h3><span class="card-meta">本地</span></div>
+      <div class="row">
+        <span>主题</span>
+        <div class="seg" id="themeSeg">
+          <button data-theme="dark" class="on">深色</button>
+          <button data-theme="light">浅色</button>
+        </div>
+      </div>
+      <div class="row">
+        <span>默认视图</span>
+        <div class="seg" id="viewSeg">
+          <button data-view="pc" class="on">PC</button>
+          <button data-view="app">APP</button>
+        </div>
+      </div>
+      <div class="row"><span>开机页</span><b>总览</b></div>
+      <p class="mini-note">快捷键：1–7 切换页面，Esc 关闭弹层。演示控制条可切换设备、主题与数据状态。</p>
+    </div>
+
+    <div class="card c6">
+      <div class="card-hd"><h3>Fleet API 授权</h3><span class="tag warn"><i></i>未连接</span></div>
+      <p class="mini-note" style="margin-top:0;font-size:12.5px">授权后可开启空调、闪灯找车、查看实时位置。未授权时应用保持只读，所有远程控制按钮置灰。</p>
+      <div class="rows" style="margin-top:10px">
+        <div class="row"><span>Client ID</span><b class="dim">未填写</b></div>
+        <div class="row"><span>授权范围</span><b class="dim">vehicle_cmds · vehicle_location</b></div>
+      </div>
+      <button class="btn primary small" data-action="fleetAuth" style="margin-top:16px"><svg class="ic"><use href="#i-shield"/></svg>开始授权</button>
+    </div>
+
+    <div class="card c6">
+      <div class="card-hd"><h3>关于</h3><span class="card-meta">0.2.0</span></div>
+      <div class="rows">
+        <div class="row"><span>应用版本</span><b>0.2.0 (原型)</b></div>
+        <div class="row"><span>数据来源</span><b>TeslaMate v1.14.0</b></div>
+        <div class="row"><span>时区</span><b>Asia/Shanghai</b></div>
+        <div class="row"><span>最近 14 天</span><b>587.6 km · 128.9 kWh</b></div>
+      </div>
+      <button class="btn small danger" data-action="clear" style="margin-top:16px"><svg class="ic"><use href="#i-x"/></svg>清空本地缓存</button>
+    </div>
+  </div>
+</section>
+
+         </div><!-- /scroller-inner -->
+        </div><!-- /scroller -->
+
+        <nav class="tabbar" role="tablist" aria-label="底部导航">
+          <button class="tab on" data-screen="overview" role="tab" aria-selected="true"><svg class="ic"><use href="#i-grid"/></svg>总览</button>
+          <button class="tab" data-screen="drives" role="tab" aria-selected="false"><svg class="ic"><use href="#i-route"/></svg>行程</button>
+          <button class="tab" data-screen="charging" role="tab" aria-selected="false"><svg class="ic"><use href="#i-bolt"/></svg>充电</button>
+          <button class="tab" data-screen="battery" role="tab" aria-selected="false"><svg class="ic"><use href="#i-battery"/></svg>电池</button>
+          <button class="tab" data-screen="stats" role="tab" aria-selected="false"><svg class="ic"><use href="#i-stats"/></svg>统计</button>
+        </nav>
+      </main>
+    </div><!-- /app -->
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sheet-wrap" id="sheetWrap" aria-hidden="true">
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <h4 id="sheetTitle">确认操作</h4>
+        <p id="sheetDesc"></p>
+        <div class="fields" id="sheetFields"></div>
+        <div class="sheet-actions">
+          <button class="btn ghost" data-sheet="cancel">取消</button>
+          <button class="btn primary" data-sheet="ok">确认</button>
+        </div>
+      </div>
+    </div>
+   </div><!-- /phone -->
+  </div><!-- /device -->
+ </div><!-- /phone-shell -->
+</div><!-- /stage -->
+
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

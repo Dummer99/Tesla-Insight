@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesla Insight V3 · Obsidian Minimal 设计系统与双端 UI 方案</title>
+<meta name="description" content="Tesla Insight V3 UI 优化方案：Obsidian Minimal 设计风格、色彩与字体规范、组件布局标准、响应式策略，以及 PC 与 App 双端高保真原型。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="nav-brand" href="#top">
+      <span class="mark"><svg viewBox="0 0 24 24"><path d="M2.6 5.4 12 2l9.4 3.4-.9 2.9L12 5.2 3.5 8.3 2.6 5.4z"/><path d="M9.5 7.3h5L13.2 21.5h-2.4L9.5 7.3z"/></svg></span>
+      TESLA<em>INSIGHT</em>
+    </a>
+    <nav class="nav-links">
+      <a href="#diagnose">诊断</a>
+      <a href="#style">风格</a>
+      <a href="#color">色彩</a>
+      <a href="#type">字体</a>
+      <a href="#layout">布局</a>
+      <a href="#components">组件</a>
+      <a href="#responsive">适配</a>
+      <a href="#pc">PC 原型</a>
+      <a href="#app">App 原型</a>
+    </nav>
+    <a class="nav-cta" href="tesla-insight-v3.html" target="_blank" rel="noopener">打开交互原型 →</a>
+  </div>
+</header>
+
+<!-- ================= COVER ================= -->
+<section class="cover" id="top">
+  <div class="wrap">
+    <div class="cover-grid">
+      <div>
+        <div class="eyebrow">UI Design System · V3.0</div>
+        <h1>曜石极简</h1>
+        <div class="en">Obsidian <i>Minimal</i></div>
+        <p class="lead">把一辆车的 24 万条采样，收进一块安静、精准、有秩序的屏幕。保留 V2 全部功能、字段与状态，重做视觉语言与双端体验。</p>
+        <div class="meta">
+          <span>PC · 1440 × 1000</span>
+          <span>App · 390 × 844</span>
+          <span>Dark / Light 双主题</span>
+          <span>7 个页面 · 22 类组件</span>
+        </div>
+        <div class="cover-actions">
+          <a class="cbtn primary" href="#pc">查看界面原型 ↓</a>
+          <a class="cbtn ghost" href="tesla-insight-v3.html" target="_blank" rel="noopener">打开可交互原型 ↗</a>
+        </div>
+      </div>
+      <div class="cover-visual">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 420 420" aria-hidden="true">
+            <defs>
+              <linearGradient id="coverGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FF6A6F"/><stop offset="52%" stop-color="#E82127"/><stop offset="100%" stop-color="#9E1116"/>
+              </linearGradient>
+              <radialGradient id="coverGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="55%" stop-color="#E82127" stop-opacity="0"/><stop offset="100%" stop-color="#E82127" stop-opacity=".16"/>
+              </radialGradient>
+            </defs>
+            <circle cx="210" cy="210" r="200" fill="url(#coverGlow)"/>
+            <circle cx="210" cy="210" r="194" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="1 13"/>
+            <circle cx="210" cy="210" r="170" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="10"/>
+            <circle cx="210" cy="210" r="170" fill="none" stroke="url(#coverGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="1068.14" transform="rotate(-90 210 210)"/>
+            <circle cx="210" cy="210" r="138" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+          </svg>
+          <div class="ring-center">
+            <div><b>100<span>%</span></b><small>SOC · 458.7 KM</small></div>
+          </div>
+        </div>
+        <div class="float-tag ft1"><i></i>已锁车 · 停放中</div>
+        <div class="float-tag ft2"><i></i>车外 8.5 °C</div>
+        <div class="float-tag ft3"><i></i>示范路 · 02:52 采样</div>
+      </div>
+    </div>
+    <div class="cover-foot">
+      <span>01 — Design Language</span>
+      <span>02 — Tokens &amp; Components</span>
+      <span>03 — Responsive Strategy</span>
+      <span>04 — PC &amp; App Prototypes</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 诊断 ================= -->
+<section class="section" id="diagnose">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">01 / DIAGNOSIS</div>
+      <div>
+        <h2 class="sec-title"><small>From V2 to V3</small>不是推翻，而是提纯</h2>
+        <p class="sec-lead">V2 的信息架构、数据完整度与状态覆盖已经成立，问题集中在视觉表达：高饱和渐变、10px 小字、卡片堆叠，以及“把 PC 压成单列”的 App。V3 保留 100% 的功能、字段与交互状态，只重做三件事：<b>视觉语言、信息层级、双端体验</b>。</p>
+      </div>
+    </div>
+    <div class="diag">
+      <div class="diag-card">
+        <div class="top"><span class="no">01</span><h4>视觉噪音 → 克制用色</h4></div>
+        <div class="diag-row">
+          <div class="from"><span class="tagx">V2 现象</span>红 / 蓝 / 绿渐变遍布背景、图标与卡片，强调色彼此竞争，高端感停留在“深色 + 发光”。</div>
+          <div class="arrow">→</div>
+          <div class="to"><span class="tagx">V3 解法</span>90% 面积交给单色场与发丝线；品牌红只给主行动、当前导航与行驶 / 能量曲线，语义色只表达数据含义。</div>
+        </div>
+      </div>
+      <div class="diag-card">
+        <div class="top"><span class="no">02</span><h4>层级失焦 → 编辑感排版</h4></div>
+        <div class="diag-row">
+          <div class="from"><span class="tagx">V2 现象</span>正文 10–12px，标签、数值、说明挤在同一层级，用户需要“读”而不是“扫”。</div>
+          <div class="arrow">→</div>
+          <div class="to"><span class="tagx">V3 解法</span>74px 轻字重主数值 + 8 级字阶 + 三级卡片层次；一屏只有一个视觉锚点，单位降档并转次级色。</div>
+        </div>
+      </div>
+      <div class="diag-card">
+        <div class="top"><span class="no">03</span><h4>双端同构 → 原生双端</h4></div>
+        <div class="diag-row">
+          <div class="from"><span class="tagx">V2 现象</span>App 只是把 12 栏全部折成单列：侧栏消失、列表与详情上下堆叠、详情藏在长页面底部。</div>
+          <div class="arrow">→</div>
+          <div class="to"><span class="tagx">V3 解法</span>App 采用大标题、底部 5 Tab、全屏详情页与底部抽屉；PC 保留 248px 侧栏 + 列表 / 详情并排的宽屏效率。</div>
+        </div>
+      </div>
+      <div class="diag-card">
+        <div class="top"><span class="no">04</span><h4>细节不一 → 统一令牌</h4></div>
+        <div class="diag-row">
+          <div class="from"><span class="tagx">V2 现象</span>圆角 6–20px 混用、字号 9–30px 跳变、图标线宽不统一，深浅色各自打补丁。</div>
+          <div class="arrow">→</div>
+          <div class="to"><span class="tagx">V3 解法</span>颜色、字阶、间距、圆角、描边、动效全部令牌化；深浅主题同源映射，组件一次定义、两端复用。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 风格 ================= -->
+<section class="section" id="style" style="background:#EDEDE8">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">02 / STYLE</div>
+      <div>
+        <h2 class="sec-title"><small>Design Direction</small>Obsidian Minimal · 曜石极简</h2>
+        <p class="sec-lead">像一块打磨过的黑色玻璃：大面积留白、克制的单一强调色、精确到 0.5px 的细节。它不是“黑底红字”的赛车仪表，而是 Tesla 座舱式的安静科技感——数据是主角，界面退到背景里。</p>
+      </div>
+    </div>
+
+    <div class="kw">
+      <div class="kw-card"><div class="ch">克</div><div class="en2">Restraint</div><h4>克制</h4><p>一屏只保留一个红色主行动；其余强调交给字重、留白与发丝线。</p></div>
+      <div class="kw-card"><div class="ch">准</div><div class="en2">Precision</div><h4>精准</h4><p>所有数字等宽对齐，所有间距落在 4px 基准网格上，图表不做多余装饰。</p></div>
+      <div class="kw-card"><div class="ch">序</div><div class="en2">Order</div><h4>秩序</h4><p>8 级字阶、3 级卡片、2 种描边、1 套圆角，任何页面都能被快速读懂。</p></div>
+      <div class="kw-card"><div class="ch">触</div><div class="en2">Tactility</div><h4>触感</h4><p>亮色用极浅的双层投影，暗色用 1px 高光描边；按压 0.98、浮起 2px、转场 340ms。</p></div>
+    </div>
+
+    <div class="principles">
+      <div class="pr"><b>01</b><h5>单色场</h5><p>90% 界面由背景、表面、描边与三级文字构成，先保证安静，再谈强调。</p></div>
+      <div class="pr"><b>02</b><h5>一抹红</h5><p>#E82127 只用于主按钮、激活指示、SOC 弧线与行驶 / 能耗主曲线。</p></div>
+      <div class="pr"><b>03</b><h5>数字即主角</h5><p>Manrope 300 轻字重、-0.05em 字距、tabular-nums，让 458.7 成为画面锚点。</p></div>
+      <div class="pr"><b>04</b><h5>细线秩序</h5><p>1px 发丝线替代重阴影来建立暗色层次；亮色仅用 4%–9% 不透明度的双层投影。</p></div>
+      <div class="pr"><b>05</b><h5>动效克制</h5><p>只做透明度、位移与绘制：180–360ms，cubic-bezier(.22,.61,.36,1)，不做弹跳。</p></div>
+    </div>
+
+    <div class="dodont">
+      <div class="dd">
+        <h4><i>✓</i>DO · 这样做</h4>
+        <ul>
+          <li>卡片内只讲一件事；标题、主数值、辅助说明三段式，一眼扫完。</li>
+          <li>关键数字用轻字重 + 大字号，单位降 2–3 档并改为次级色。</li>
+          <li>暗色用表面明度差（#0B0B0D → #111113 → #17171A）区分层级。</li>
+          <li>同一屏最多出现 3 种语义色，且每种都有明确含义。</li>
+        </ul>
+      </div>
+      <div class="dd no">
+        <h4><i>×</i>DON'T · 不要这样</h4>
+        <ul>
+          <li>不要大面积渐变背景、发光边框、玻璃拟态叠玻璃拟态。</li>
+          <li>不要用品牌红填充大块区域或给非行驶数据上红色。</li>
+          <li>正文不要小于 11px；可点击文字不小于 12px；中文不用 700 以上字重。</li>
+          <li>不要用阴影堆叠层级；暗色里阴影几乎不可见，应使用描边与明度。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 色彩 ================= -->
+<section class="section" id="color">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">03 / COLOR</div>
+      <div>
+        <h2 class="sec-title"><small>Color System</small>单色场，加一抹特斯拉红</h2>
+        <p class="sec-lead">两套主题共享同一组语义令牌：<code>--bg / --surface / --line / --text / --accent</code>。暗色是默认主视觉，亮色不是简单反色，而是“暖瓷白 + 纯白卡片”的材质转换；强调色在亮色下压暗，确保白底对比度 ≥ 4.5:1。</p>
+      </div>
+    </div>
+
+    <div class="sw-head"><h4>Dark · Obsidian</h4><span>默认主题 · 暗色座舱</span></div>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#060607;color:#ABABB5;border-bottom:1px solid rgba(255,255,255,.08)">#060607</div><div class="meta"><b>Canvas</b><span>舞台背景 / 最底层</span></div></div>
+      <div class="sw"><div class="chip" style="background:#0B0B0D;color:#ABABB5;border-bottom:1px solid rgba(255,255,255,.08)">#0B0B0D</div><div class="meta"><b>App Background</b><span>页面底色 / 侧栏</span></div></div>
+      <div class="sw"><div class="chip" style="background:#111113;color:#ABABB5;border-bottom:1px solid rgba(255,255,255,.08)">#111113</div><div class="meta"><b>Surface</b><span>一级卡片</span></div></div>
+      <div class="sw"><div class="chip" style="background:#17171A;color:#ABABB5;border-bottom:1px solid rgba(255,255,255,.08)">#17171A</div><div class="meta"><b>Surface 2</b><span>次级按钮 / 激活项</span></div></div>
+      <div class="sw"><div class="chip" style="background:#F4F4F6;color:#0B0B0D">#F4F4F6</div><div class="meta"><b>Text Primary</b><span>标题 / 主数值</span></div></div>
+      <div class="sw"><div class="chip" style="background:#ABABB5;color:#0B0B0D">#ABABB5</div><div class="meta"><b>Text Secondary</b><span>正文 / 标签</span></div></div>
+      <div class="sw"><div class="chip" style="background:#85858F;color:#0B0B0D">#85858F</div><div class="meta"><b>Text Tertiary</b><span>辅助说明 / 轴标签</span></div></div>
+      <div class="sw"><div class="chip" style="background:#E82127;color:#fff">#E82127</div><div class="meta"><b>Accent</b><span>品牌红 / 主行动 / 行驶</span></div></div>
+      <div class="sw"><div class="chip" style="background:#5B9DFF;color:#06101F">#5B9DFF</div><div class="meta"><b>Cobalt</b><span>速度 / 直流快充</span></div></div>
+      <div class="sw"><div class="chip" style="background:#2ED3A0;color:#04150F">#2ED3A0</div><div class="meta"><b>Emerald</b><span>充电 / 健康 / 在线</span></div></div>
+      <div class="sw"><div class="chip" style="background:#F3B04A;color:#1C1203">#F3B04A</div><div class="meta"><b>Amber</b><span>提醒 / 低置信</span></div></div>
+      <div class="sw"><div class="chip" style="background:repeating-linear-gradient(135deg,#1A1A1E 0 8px,#111113 8px 16px);color:#ABABB5;border-bottom:1px solid rgba(255,255,255,.08)">1px · 7.5%</div><div class="meta"><b>Hairline</b><span>rgba(255,255,255,.075)</span></div></div>
+    </div>
+
+    <div class="sw-head"><h4>Light · Porcelain</h4><span>可选主题 · 暖瓷白</span></div>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#ECECE8;color:#0C0C10;border-bottom:1px solid rgba(12,12,16,.08)">#ECECE8</div><div class="meta"><b>Canvas</b><span>舞台 / 最底层</span></div></div>
+      <div class="sw"><div class="chip" style="background:#F5F5F2;color:#0C0C10;border-bottom:1px solid rgba(12,12,16,.08)">#F5F5F2</div><div class="meta"><b>App Background</b><span>页面底色 / 侧栏</span></div></div>
+      <div class="sw"><div class="chip" style="background:#FFFFFF;color:#0C0C10;border-bottom:1px solid rgba(12,12,16,.08)">#FFFFFF</div><div class="meta"><b>Surface</b><span>一级卡片 / 弹层</span></div></div>
+      <div class="sw"><div class="chip" style="background:#F4F4F1;color:#0C0C10;border-bottom:1px solid rgba(12,12,16,.08)">#F4F4F1</div><div class="meta"><b>Surface 2</b><span>次级按钮 / 内嵌区</span></div></div>
+      <div class="sw"><div class="chip" style="background:#0C0C10;color:#fff">#0C0C10</div><div class="meta"><b>Text Primary</b><span>标题 / 主数值</span></div></div>
+      <div class="sw"><div class="chip" style="background:#4E4E58;color:#fff">#4E4E58</div><div class="meta"><b>Text Secondary</b><span>正文 / 标签</span></div></div>
+      <div class="sw"><div class="chip" style="background:#6B6B76;color:#fff">#6B6B76</div><div class="meta"><b>Text Tertiary</b><span>辅助说明 / 轴标签</span></div></div>
+      <div class="sw"><div class="chip" style="background:#D51A20;color:#fff">#D51A20</div><div class="meta"><b>Accent</b><span>压暗以保证白底对比度</span></div></div>
+      <div class="sw"><div class="chip" style="background:#1E62CC;color:#fff">#1E62CC</div><div class="meta"><b>Cobalt</b><span>速度 / 直流快充</span></div></div>
+      <div class="sw"><div class="chip" style="background:#0A8660;color:#fff">#0A8660</div><div class="meta"><b>Emerald</b><span>充电 / 健康 / 在线</span></div></div>
+      <div class="sw"><div class="chip" style="background:#946008;color:#fff">#946008</div><div class="meta"><b>Amber</b><span>提醒 / 低置信</span></div></div>
+      <div class="sw"><div class="chip" style="background:#FFFFFF;color:#4E4E58;border-bottom:1px solid rgba(12,12,16,.1);box-shadow:inset 0 0 0 1px rgba(12,12,16,.06)">1px · 8%</div><div class="meta"><b>Hairline</b><span>rgba(12,12,16,.08)</span></div></div>
+    </div>
+
+    <div class="ratio">
+      <div class="ratio-bar">
+        <i style="width:82%;background:#111113"></i>
+        <i style="width:12%;background:#2ED3A0"></i>
+        <i style="width:6%;background:#E82127"></i>
+      </div>
+      <div class="ratio-legend">
+        <div><b><em>82%</em>中性场</b><span>背景、表面、描边与三级文字，负责 90% 的界面面积与全部信息层级。</span></div>
+        <div><b><em>12%</em>语义色</b><span>绿 = 充电 / 健康，蓝 = 速度 / 直流，琥珀 = 提醒；只在表达数据含义时出现。</span></div>
+        <div><b><em>6%</em>品牌红</b><span>主按钮、激活指示、SOC 弧线、行驶 / 能量主曲线；一屏不超过 3 处高饱和红。</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 字体 ================= -->
+<section class="section" id="type" style="background:#EDEDE8">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">04 / TYPE</div>
+      <div>
+        <h2 class="sec-title"><small>Typography</small>让数字说话，让中文呼吸</h2>
+        <p class="sec-lead">西文与数字使用 <b>Manrope</b>（可变字重 200–800，已内嵌 WOFF2），几何骨架与 Tesla 的现代感同频；中文使用 <b>Noto Sans SC</b>（300–700），字面高度与 Manrope 协调。所有数值启用等宽数字，保证纵向对齐。</p>
+      </div>
+    </div>
+
+    <div class="font-cards">
+      <div class="font-card">
+        <div class="big">458.7 <b>Aa</b><span>车辆数据</span></div>
+        <h4>Manrope · 西文 / 数字 / 单位</h4>
+        <p>主数值用 300 轻字重，字距收紧至 -0.055em；指标用 600，单位降 2–3 档并改为次级色。等宽数字（tabular-nums）用于所有指标、时间、坐标与表格。</p>
+      </div>
+      <div class="font-card">
+        <div class="big"><b>曜石</b><span>极简 · 秩序</span></div>
+        <h4>Noto Sans SC · 中文 / 标题 / 正文</h4>
+        <p>标题 600–650，正文 400–500，不使用 700 以上字重。回退顺序：PingFang SC → HarmonyOS Sans SC → Microsoft YaHei，保证 macOS / Windows / 移动端一致。</p>
+      </div>
+    </div>
+
+    <div class="type-panel">
+      <div class="type-row">
+        <div class="role"><b>Display</b><span>PC 主数值</span></div>
+        <div class="t-display">458.7<small>km</small></div>
+        <div class="spec"><b>74 / 0.92 · 300 · -0.055em</b><span>仅用于首页续航主数值；单位 19px / 500 / 次级色。</span></div>
+      </div>
+      <div class="type-row">
+        <div class="role"><b>Display S</b><span>App 主数值</span></div>
+        <div class="t-displays">458.7<small>km</small></div>
+        <div class="spec"><b>40 / 1.0 · 300 · -0.05em</b><span>App 首屏保持同一锚点，字号随屏宽收敛。</span></div>
+      </div>
+      <div class="type-row">
+        <div class="role"><b>H1</b><span>App 页面大标题</span></div>
+        <div class="t-h1">总览</div>
+        <div class="spec"><b>30 / 1.1 · 650 · -0.03em</b><span>每页唯一；配合 10px 红色 eyebrow 建立编辑感。</span></div>
+      </div>
+      <div class="type-row">
+        <div class="role"><b>H2</b><span>详情 / 页面标题</span></div>
+        <div class="t-h2">示范路 → 示例东街</div>
+        <div class="spec"><b>22 / 1.25 · 650 · -0.025em</b><span>PC 顶栏标题 23px；行程详情路由标题 22px。</span></div>
+      </div>
+      <div class="type-row">
+        <div class="role"><b>H3</b><span>卡片标题</span></div>
+        <div class="t-h3">近 7 日行驶里程</div>
+        <div class="spec"><b>14.5 / 1.3 · 650 · 0</b><span>与右上角 12px 次级色 meta / link 形成对比。</span></div>
+      </div>
+      <div class="type-row">
+        <div class="role"><b>Body</b><span>正文 / 列表</span></div>
+        <div class="t-body">额定续航 · 02:49 充至 100%　·　示范路 → 示例东街</div>
+        <div class="spec"><b>13 / 1.6 · 400–500 · 0</b><span>列表主文案 13.5px / 600；中文正文不低于 12px。</span></div>
+      </div>
+      <div class="type-row">
+        <div class="role"><b>Caption</b><span>辅助说明 / 图例</span></div>
+        <div class="t-cap">12/30 01:47 – 02:49 · 示例东街　·　日均 35.3 km</div>
+        <div class="spec"><b>11.5 / 1.7 · 400 · .01em</b><span>第三级文字色；图例、注释、列表副标题。</span></div>
+      </div>
+      <div class="type-row">
+        <div class="role"><b>Label</b><span>微标签 / Eyebrow</span></div>
+        <div class="t-label">Near 14 Days · 587.6 km</div>
+        <div class="spec"><b>10.5 / 1.4 · 650 · .11em · UPPER</b><span>仅用于英文 / 数字微标签；中文不使用大写与过宽字距。</span></div>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div class="rule"><b>01</b><span>一屏字阶不超过 5 级；主数值、卡片标题、正文、辅助说明各司其职，不靠字号接近的层级堆叠。</span></div>
+      <div class="rule"><b>02</b><span>所有动态数字加 <code>font-variant-numeric: tabular-nums</code>；数值变化时不抖动。</span></div>
+      <div class="rule"><b>03</b><span>可点击文字不小于 12px；正文与注释最小 11px，且仅用于非关键信息。</span></div>
+      <div class="rule"><b>04</b><span>中文标题字距 -0.02 ~ -0.03em，正文 0；英文 eyebrow 字距 0.14–0.18em，全大写。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 布局 ================= -->
+<section class="section" id="layout">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">05 / LAYOUT</div>
+      <div>
+        <h2 class="sec-title"><small>Grid &amp; Spacing</small>8px 基准网格，两端各自最优</h2>
+        <p class="sec-lead">PC 采用 248px 固定侧栏 + 12 栏内容网格（16px 间距、32px 边距、最大内容宽 1320px）；App 采用 4 栏 / 16px 边距 / 12px 间距，卡片内边距收至 18px。所有间距、圆角、阴影都来自同一套令牌。</p>
+      </div>
+    </div>
+
+    <div class="layout-grid">
+      <div class="panel">
+        <div class="sub-label">PC · 1440 / 12 Columns</div>
+        <div class="wire-pc" style="margin-top:14px">
+          <div class="wp-side">
+            <div class="wb" style="height:34px">Brand</div>
+            <div class="wb fill" style="height:34px">Model 3</div>
+            <div class="wb" style="height:14px;border:0">数据</div>
+            <div class="wb red" style="height:30px">总览</div>
+            <div class="wb" style="height:30px">行程</div>
+            <div class="wb" style="height:30px">充电</div>
+            <div class="wb" style="height:30px">电池</div>
+            <div class="wb" style="height:30px">统计</div>
+            <div class="wb" style="margin-top:auto;height:40px">TeslaMate<br>已连接</div>
+          </div>
+          <div class="wp-main">
+            <div class="wb" style="height:38px">Topbar · 84px · 页面标题 + 同步状态</div>
+            <div class="wp-body">
+              <div class="wb w12" style="height:28px">数据提醒条 · 12</div>
+              <div class="wb red w8">Hero · 8 col · SOC / 续航 / 统计 / 行动</div>
+              <div class="wb w4">最近充电 · 4 col</div>
+              <div class="wb w3" style="height:54px">磁贴 3</div>
+              <div class="wb w3" style="height:54px">磁贴 3</div>
+              <div class="wb w3" style="height:54px">磁贴 3</div>
+              <div class="wb w3" style="height:54px">磁贴 3</div>
+              <div class="wb w8">图表 · 8 col</div>
+              <div class="wb w4">今日状态 · 4 col</div>
+            </div>
+          </div>
+        </div>
+        <div class="dims">
+          <div class="dim"><b>248px</b><span>侧栏宽度</span></div>
+          <div class="dim"><b>84px</b><span>顶栏高度</span></div>
+          <div class="dim"><b>16px</b><span>栅格间距</span></div>
+          <div class="dim"><b>1320px</b><span>内容最大宽</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="sub-label">App · 390 × 844 / 4 Columns</div>
+        <div class="wire-app-wrap" style="margin-top:14px;border:0;padding:0;background:transparent">
+          <div class="wire-app">
+            <div class="wa-status"><span>02:52</span><span>●●●</span></div>
+            <div class="wa-top"><span>◉ TESLA</span><span>02:52 ⚙</span></div>
+            <div class="wa-title"><i></i><em></em></div>
+            <div class="wb" style="height:30px">数据提醒条</div>
+            <div class="wb red wa-hero">Hero 卡片<br>SOC · 458.7 km</div>
+            <div class="wa-row"><div class="wb">磁贴</div><div class="wb">磁贴</div></div>
+            <div class="wb" style="height:42px">最近充电</div>
+            <div class="wa-tab"><b>总览</b><span>行程</span><span>充电</span><span>电池</span><span>统计</span></div>
+          </div>
+          <div class="app-dims">
+            <h4>尺寸与安全区</h4>
+            <div class="ad"><span>状态栏</span><b>48px</b></div>
+            <div class="ad"><span>顶栏（品牌 / 同步 / 设置）</span><b>50px</b></div>
+            <div class="ad"><span>页面大标题区</span><b>≈ 92px</b></div>
+            <div class="ad"><span>左右页边距</span><b>16px</b></div>
+            <div class="ad"><span>卡片内边距 / 栅格间距</span><b>18px / 12px</b></div>
+            <div class="ad"><span>底部 Tab 栏</span><b>78px</b></div>
+            <div class="ad"><span>最小触控热区</span><b>44 × 44px</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scale-row">
+      <span><b>间距</b>4 · 8 · 12 · 16 · 20 · 24 · 32 · 48 · 64</span>
+      <span><b>圆角</b>8 控件 · 11 按钮 · 16 小卡 · 22 卡片 · 24 主视觉 · 28 弹层 · 999 胶囊</span>
+      <span><b>描边</b>1px hairline 7.5% / 强描边 15%</span>
+      <span><b>阴影</b>暗色 0 · 亮色 0 1 2 / 0 10 28 · 浮层 0 24 60</span>
+      <span><b>动效</b>180ms 悬停 · 250ms 卡片 · 340ms 转场</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 组件 ================= -->
+<section class="section" id="components" style="background:#EDEDE8">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">06 / COMPONENTS</div>
+      <div>
+        <h2 class="sec-title"><small>Component Library</small>一套组件，两种材质</h2>
+        <p class="sec-lead">每个组件只在令牌层区分深浅主题，结构与尺寸完全一致。下面所有示例均由最终原型的同一组数值手工还原：按钮 38 / 32px，标签 26px，筛选 chip 34px，卡片圆角 22px，输入框 38px。</p>
+      </div>
+    </div>
+
+    <div class="comp-grid">
+      <div class="comp">
+        <h4>Button · 按钮</h4>
+        <p class="desc">高度 38px（small 32px），圆角 11px / 9px，图标 15px。一屏只允许一个 Primary；未授权 / 禁用态透明度 42%，仍可点击以解释原因。</p>
+        <div class="specimen">
+          <span class="sbtn primary">刷新状态</span>
+          <span class="sbtn">开启空调</span>
+          <span class="sbtn ghost">车辆位置</span>
+          <span class="sbtn dis">闪灯找车</span>
+          <span class="sbtn sm">重算</span>
+        </div>
+      </div>
+      <div class="comp">
+        <h4>Tag &amp; Status · 状态标签</h4>
+        <p class="desc">高度 26px，胶囊圆角，11.5px。语义色以 10% 底 + 28% 描边呈现；圆点仅用于在线 / 实时 / 短途等状态，普通信息标签不加点。</p>
+        <div class="specimen">
+          <span class="stag"><i></i>已锁车 · 停放中</span>
+          <span class="stag warn"><i></i>1 条充电记录未闭环</span>
+          <span class="stag info"><i></i>SOH 样本仅 3 次</span>
+          <span class="stag live"><i></i>实时</span>
+          <span class="stag">交流 · 6.2 kW</span>
+        </div>
+      </div>
+      <div class="comp">
+        <h4>Filter Chips &amp; Segmented · 筛选与分段</h4>
+        <p class="desc">筛选 chip 34px 高；选中态使用“文字反色”而非品牌红，避免与主行动竞争。分段控件用于主题 / 设备 / 状态切换，内嵌 3px 轨道。</p>
+        <div class="specimen">
+          <span class="schip on">全部 <em>65</em></span>
+          <span class="schip">今日 <em>1</em></span>
+          <span class="schip">短途 &lt; 5 km</span>
+          <span class="schip">未分类 <em>62</em></span>
+        </div>
+        <div class="specimen light" style="margin-top:10px">
+          <div class="sseg"><b class="on">深色</b><b>浅色</b></div>
+          <div class="sseg"><b class="on">PC</b><b>App</b></div>
+          <span class="schip on">全部 <em>65</em></span>
+          <span class="schip">今日 <em>1</em></span>
+        </div>
+      </div>
+      <div class="comp">
+        <h4>Input &amp; Sheet · 输入与弹层</h4>
+        <p class="desc">输入框 38px 高、圆角 10px、右对齐等宽数字；PC 弹层居中 430px / 圆角 24px，App 变为底部抽屉（圆角 26px 26px 0 0）。</p>
+        <div class="specimen col">
+          <div class="sinput"><span>谷时 00:00 – 08:00</span><input value="0.32" readonly></div>
+          <div class="sinput"><span>平时 08:00 – 18:00</span><input value="0.58" readonly></div>
+          <div class="sinput"><span>峰时 18:00 – 24:00</span><input value="0.92" readonly></div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px"><span class="sbtn ghost sm">取消</span><span class="sbtn primary sm">保存</span></div>
+        </div>
+      </div>
+
+      <div class="comp wide">
+        <h4>Card Hierarchy · 三级卡片</h4>
+        <p class="desc">L1 页面卡片：surface + 1px 描边 + 22px 圆角 + 24px 内边距；L2 磁贴：同表面、20px 内边距、20px 圆角；L3 卡内区块：发丝线分隔的列表行，不再套卡片。App 统一收至 18px 内边距与 22px 圆角。</p>
+        <div class="specimen" style="align-items:stretch">
+          <div class="scard-demo" style="flex:1.2">
+            <div class="l">Near 14 Days</div>
+            <div class="v">587.6<span>km</span></div>
+            <div class="s">65 段行程 · 28.3 小时</div>
+            <div style="margin-top:14px">
+              <div class="srow"><span>充电时长</span><b>62 分钟</b></div>
+              <div class="srow"><span>充入续航</span><b>45.9 km</b></div>
+              <div class="srow"><span>损耗估算</span><b>3.4%</b></div>
+            </div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:10px">
+            <div class="scard-demo" style="flex:1">
+              <div class="l">Card Header</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span style="font-size:14px;font-weight:650;color:#F4F4F6">最近充电</span><span style="font-size:11px;color:#85858F">全部 5 次 ›</span></div>
+              <div class="s" style="margin-top:8px">标题 14.5 / 650 · 右侧 meta 12 / 三级色</div>
+            </div>
+            <div class="scard-demo" style="flex:1">
+              <div class="l">Metric Tile</div>
+              <div class="v" style="font-size:28px">171<span>Wh/km</span></div>
+              <div class="s">100.41 kWh ÷ 587.6 km</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp">
+        <h4>Navigation · 导航</h4>
+        <p class="desc">PC 侧栏项高 40px、圆角 11px；激活态 = 次级表面 + 左侧 3px 红条 + 红色图标。App 底部 5 等分 Tab，图标 21px、文字 10.5px，激活态顶部 16px 红色指示条。</p>
+        <div class="specimen" style="align-items:flex-start;gap:22px">
+          <div class="snav">
+            <b class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>总览</b>
+            <b><svg viewBox="0 0 24 24"><circle cx="6" cy="18.5" r="2.3"/><circle cx="18" cy="5.5" r="2.3"/><path d="M8.3 18.5h5.2a3.5 3.5 0 0 0 0-7h-3a3.5 3.5 0 0 1 0-7h5.2"/></svg>行程</b>
+            <b><svg viewBox="0 0 24 24"><path d="M13 2.5 4.8 13.6h5.4l-1 7.9 8.2-11.1h-5.4l1-7.9z"/></svg>充电</b>
+            <b><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="16" height="10" rx="3"/><path d="M21.5 10.2v3.6M6.2 10.5v3M9.8 10.5v3M13.4 10.5v3"/></svg>电池</b>
+          </div>
+          <div style="flex:1;min-width:220px">
+            <div class="stab">
+              <b class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>总览</b>
+              <b><svg viewBox="0 0 24 24"><circle cx="6" cy="18.5" r="2.3"/><circle cx="18" cy="5.5" r="2.3"/><path d="M8.3 18.5h5.2a3.5 3.5 0 0 0 0-7h-3a3.5 3.5 0 0 1 0-7h5.2"/></svg>行程</b>
+              <b><svg viewBox="0 0 24 24"><path d="M13 2.5 4.8 13.6h5.4l-1 7.9 8.2-11.1h-5.4l1-7.9z"/></svg>充电</b>
+              <b><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="16" height="10" rx="3"/><path d="M21.5 10.2v3.6M6.2 10.5v3M9.8 10.5v3M13.4 10.5v3"/></svg>电池</b>
+              <b><svg viewBox="0 0 24 24"><path d="M3 20.5h18M6.5 17v-4.5M12 17V7.5M17.5 17V4"/></svg>统计</b>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:12px;align-items:center"><span class="sbtn ghost sm" style="width:34px;padding:0">←</span><span style="font-size:12px;color:#ABABB5">子页面：返回按钮 + 大标题，Tab 栏保留</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp">
+        <h4>Feedback · 反馈与状态</h4>
+        <p class="desc">Toast 为胶囊形，底部 84px（App 92px）悬浮 2.6s；骨架屏用 5.5% 表面 + 1.5s 微光扫过；空态 / 错误态使用居中卡片，文案说明原因并给出唯一下一步。</p>
+        <div class="specimen" style="flex-direction:column;align-items:flex-start;gap:12px">
+          <span class="stoast"><i></i>已刷新 · 新增 1 条采样</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <span class="stag warn"><i></i>PostgreSQL 连接超时</span>
+            <span class="stag info"><i></i>重试</span>
+          </div>
+          <div style="width:100%;border:1px dashed rgba(255,255,255,.16);border-radius:14px;padding:14px;text-align:center">
+            <div style="font-size:12.5px;font-weight:600;color:#F4F4F6">近 14 天还没有行程</div>
+            <div style="font-size:11px;color:#85858F;margin-top:4px;line-height:1.7">连接 TeslaMate 并完成首次同步后，这里会显示电量、里程与最近行程。</div>
+            <span class="sbtn sm" style="margin-top:10px">去设置数据源</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp wide">
+        <h4>Data Visualization · 数据可视化</h4>
+        <p class="desc">柱状图：柱宽 ≤ 24px、顶部 5px 圆角、单色渐变（96% → 30%）、三条水平参考线、日均虚线；折线图：2.2px 线宽、0.17 张力平滑、面积 26% → 0；悬停时其余柱子降至 28% 并浮出数值气泡。</p>
+        <div class="chart-demo">
+          <div class="chart-box">
+            <div class="ch-hd">近 7 日行驶里程<span>日均 35.3 km</span></div>
+            <svg viewBox="0 0 360 160" aria-label="柱状图示例">
+              <defs>
+                <linearGradient id="specBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E82127" stop-opacity=".96"/><stop offset="100%" stop-color="#E82127" stop-opacity=".3"/></linearGradient>
+              </defs>
+              <line x1="0" y1="18" x2="360" y2="18" stroke="rgba(255,255,255,.06)"/>
+              <line x1="0" y1="82" x2="360" y2="82" stroke="rgba(255,255,255,.06)"/>
+              <line x1="0" y1="146" x2="360" y2="146" stroke="rgba(255,255,255,.06)"/>
+              <rect x="9.7" y="77" width="20" height="69" rx="5" fill="url(#specBar)"/>
+              <rect x="61.1" y="66" width="20" height="80" rx="5" fill="url(#specBar)"/>
+              <rect x="112.5" y="46" width="20" height="100" rx="5" fill="url(#specBar)"/>
+              <rect x="163.9" y="37" width="20" height="109" rx="5" fill="url(#specBar)"/>
+              <rect x="215.3" y="74" width="20" height="72" rx="5" fill="url(#specBar)"/>
+              <rect x="266.7" y="76" width="20" height="70" rx="5" fill="url(#specBar)"/>
+              <rect x="318.1" y="137" width="20" height="9" rx="4" fill="url(#specBar)"/>
+              <line x1="0" y1="73" x2="360" y2="73" stroke="#85858F" stroke-width="1" stroke-dasharray="3 5" opacity=".8"/>
+              <text x="25.7" y="156" text-anchor="middle" font-size="8" fill="#85858F" font-family="Manrope, sans-serif">12/24</text>
+              <text x="77.1" y="156" text-anchor="middle" font-size="8" fill="#85858F" font-family="Manrope, sans-serif">12/25</text>
+              <text x="128.5" y="156" text-anchor="middle" font-size="8" fill="#85858F" font-family="Manrope, sans-serif">12/26</text>
+              <text x="179.9" y="156" text-anchor="middle" font-size="8" fill="#85858F" font-family="Manrope, sans-serif">12/27</text>
+              <text x="231.3" y="156" text-anchor="middle" font-size="8" fill="#85858F" font-family="Manrope, sans-serif">12/28</text>
+              <text x="282.7" y="156" text-anchor="middle" font-size="8" fill="#85858F" font-family="Manrope, sans-serif">12/29</text>
+              <text x="334.1" y="156" text-anchor="middle" font-size="8" fill="#85858F" font-family="Manrope, sans-serif">12/30</text>
+            </svg>
+            <div class="ch-lg"><span><i style="background:#E82127"></i>单日里程</span><span><i style="background:#85858F"></i>日均线 35.3</span></div>
+          </div>
+          <div class="chart-box">
+            <div class="ch-hd">充电功率曲线<span>12/20 · 直流快充</span></div>
+            <svg viewBox="0 0 360 150" aria-label="折线图示例">
+              <defs>
+                <linearGradient id="specArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2ED3A0" stop-opacity=".26"/><stop offset="100%" stop-color="#2ED3A0" stop-opacity="0"/></linearGradient>
+              </defs>
+              <line x1="0" y1="14" x2="360" y2="14" stroke="rgba(255,255,255,.06)"/>
+              <line x1="0" y1="56" x2="360" y2="56" stroke="rgba(255,255,255,.06)"/>
+              <line x1="0" y1="98" x2="360" y2="98" stroke="rgba(255,255,255,.06)"/>
+              <line x1="0" y1="140" x2="360" y2="140" stroke="rgba(255,255,255,.06)"/>
+              <path d="M9 134 C 35 70 55 42 100 40 C 160 38 210 40 248 48 C 285 60 320 100 351 134 L 351 140 L 9 140 Z" fill="url(#specArea)"/>
+              <path d="M9 134 C 35 70 55 42 100 40 C 160 38 210 40 248 48 C 285 60 320 100 351 134" fill="none" stroke="#2ED3A0" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="351" cy="134" r="3.2" fill="#2ED3A0" stroke="#0B0B0D" stroke-width="2"/>
+              <text x="9" y="149" font-size="8" fill="#85858F" font-family="Manrope, sans-serif">90%</text>
+              <text x="130" y="149" font-size="8" fill="#85858F" font-family="Manrope, sans-serif">94%</text>
+              <text x="245" y="149" font-size="8" fill="#85858F" font-family="Manrope, sans-serif">98%</text>
+              <text x="351" y="149" text-anchor="end" font-size="8" fill="#85858F" font-family="Manrope, sans-serif">100%</text>
+            </svg>
+            <div class="ch-lg"><span><i style="background:#2ED3A0"></i>充电功率 kW</span><span>SOC 90% → 100%</span></div>
+          </div>
+        </div>
+        <ul class="note-list">
+          <li>一张图只保留一个视觉重点：柱状图用主色渐变，折线图用单色 + 极浅面积；网格线统一 6% 白。</li>
+          <li>柱状图 7 项全显；窄屏下 14 天按 3 天步进；24 小时稀疏图按 3 小时步进，并始终保留最后一项。</li>
+          <li>PC 悬停显示气泡 + 高亮列；App 使用同一 pointer 事件，手指滑动即可读数，不依赖 hover。</li>
+          <li>空数据不画空坐标系，直接给出原因与下一步操作（如缺少 end_date → 去数据质量重算）。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 响应式 ================= -->
+<section class="section" id="responsive">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">07 / RESPONSIVE</div>
+      <div>
+        <h2 class="sec-title"><small>Adaptation Strategy</small>不是缩放，而是换一种原生体验</h2>
+        <p class="sec-lead">响应式分两层：<b>布局层</b>在 1180 / 1080 / 820 三个断点收拢 PC 侧栏与栅格；<b>体验层</b>在 ≤ 820px 切换为 App 模式，用底部 Tab、全屏详情页和底部抽屉替代侧栏与并排详情。所有断点共用同一份数据与交互逻辑。</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="spec">
+        <thead><tr><th>断点</th><th>视口</th><th>布局</th><th>导航与关键变化</th></tr></thead>
+        <tbody>
+          <tr><td>Desktop</td><td>≥ 1180px</td><td>248px 侧栏 + 12 栏；Hero 8 / 4、磁贴 4 × 3 栏</td><td>完整侧栏（图标 + 文字 + 数据源状态）；列表 / 详情左右并排；弹层居中。</td></tr>
+          <tr><td>Compact</td><td>961 – 1179px</td><td>76px 图标轨 + 12 栏；内容边距 24px</td><td>隐藏导航文字与数据源说明，图标居中；激活项保留左侧红条；其余布局不变。</td></tr>
+          <tr><td>Tablet</td><td>821 – 960px</td><td>图标轨 + 单列卡片；磁贴 2 列；行程详情取消吸顶</td><td>卡片全部跨 12 栏，磁贴 6 栏；图表自适应重绘；演示控制条收为右下角悬浮按钮。</td></tr>
+          <tr><td>App</td><td>≤ 820px（设计基准 390 × 844）</td><td>4 栏 / 16px 边距 / 12px 间距；单列卡片；磁贴 2 列</td><td>侧栏 → 底部 5 Tab；并排详情 → 全屏右滑详情页；弹层 → 底部抽屉；顶栏显示品牌、同步与设置。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="map-grid">
+      <div class="map-card">
+        <h4><i>PC</i>宽屏效率优先</h4>
+        <ul>
+          <li><span>导航</span><b>248px 侧栏 · 7 项 · 常驻</b></li>
+          <li><span>行程 / 充电详情</span><b>右侧 7 栏卡片 · 吸顶跟随</b></li>
+          <li><span>数据密度</span><b>首屏 3 层信息：提醒 / 状态 / 明细</b></li>
+          <li><span>图表读数</span><b>悬停气泡 + 高亮列</b></li>
+          <li><span>弹层</span><b>居中 430px 对话框</b></li>
+          <li><span>子页面（车辆 / 设置）</span><b>侧栏直达，无返回按钮</b></li>
+        </ul>
+      </div>
+      <div class="map-card">
+        <h4><i>App</i>触控与单手优先</h4>
+        <ul>
+          <li><span>导航</span><b>底部 5 Tab · 78px · 毛玻璃</b></li>
+          <li><span>行程 / 充电详情</span><b>全屏右滑页 · 顶部返回 + 吸顶标题</b></li>
+          <li><span>数据密度</span><b>大标题 + Hero + 2×2 磁贴，逐屏下钻</b></li>
+          <li><span>图表读数</span><b>滑动读数，隐藏“悬停”提示</b></li>
+          <li><span>弹层</span><b>底部抽屉 · 圆角 26px 26px 0 0</b></li>
+          <li><span>子页面（车辆 / 设置）</span><b>顶栏返回按钮 + 大标题，Tab 保留</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="check-grid">
+      <div class="check"><b>触控热区 ≥ 44px</b>Tab 栏每格约 74 × 68px；返回按钮 34px 视觉 + 44px 热区；列表整行可点。</div>
+      <div class="check"><b>不依赖 hover</b>图表读数、列表选中、卡片操作全部有触控等价路径；提示文案按端切换。</div>
+      <div class="check"><b>安全区适配</b>真机全屏时隐藏模拟状态栏与灵动岛，使用 <code>env(safe-area-inset-*)</code> 处理顶栏、Tab 栏与详情页底部。</div>
+      <div class="check"><b>内容不丢</b>PC 上的 12 栏信息在 App 中按 12 栏单列重排，字段、数值、标签与状态一一对应，不折叠、不删减。</div>
+      <div class="check"><b>图表重绘</b>切换设备 / 主题 / 旋转屏幕时按容器宽度重算 SVG 视口与标签步进，避免文字重叠。</div>
+      <div class="check"><b>降级动效</b><code>prefers-reduced-motion</code> 下所有过渡与绘制动画降至 0.01ms。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 PC 原型 ================= -->
+<section class="section" id="pc" style="background:#EDEDE8">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">08 / PC</div>
+      <div>
+        <h2 class="sec-title"><small>Desktop Prototype · 1440 × 1000</small>PC 端界面原型</h2>
+        <p class="sec-lead">侧栏负责“我在哪 / 车在哪”，顶栏负责“这是哪一页 / 数据何时同步”，内容区按“提醒 → 状态 → 指标 → 趋势 → 明细”的阅读顺序展开。以下截图均来自可交互原型，演示控制条已隐藏。</p>
+      </div>
+    </div>
+
+    <div class="shot-grid">
+      <figure class="shot full" style="margin:0">
+        <div class="browser">
+          <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">tesla-insight-v3.html · 总览 · 深色</span></div>
+          <img src="screenshots/pc-overview.png" alt="PC 总览深色界面">
+        </div>
+        <figcaption class="shot-cap"><span class="no">01</span><div><h4>总览 · 车辆状态一屏读完</h4><p>数据提醒条 → Hero（SOC 环 + 458.7 km + 三段时间里程 + 三个行动）→ 最近充电 / 四个磁贴 → 7 日里程 / 今日状态 → 最近行程 / 车辆信息。红色只出现在主按钮、SOC 弧线、行驶柱与激活导航。</p></div></figcaption>
+      </figure>
+
+      <figure class="shot" style="margin:0">
+        <div class="browser">
+          <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">tesla-insight-v3.html · 行程</span></div>
+          <img src="screenshots/pc-drives.png" alt="PC 行程界面">
+        </div>
+        <figcaption class="shot-cap"><span class="no">02</span><div><h4>行程 · 列表与详情并排</h4><p>左侧按日分组、整行可选；右侧详情吸顶跟随。8 项指标 4 列排布，轨迹图与车速曲线共用一张卡片，切换行程时地图路径、曲线、峰值说明同步更新。</p></div></figcaption>
+      </figure>
+
+      <figure class="shot" style="margin:0">
+        <div class="browser">
+          <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">tesla-insight-v3.html · 充电</span></div>
+          <img src="screenshots/pc-charging.png" alt="PC 充电界面">
+        </div>
+        <figcaption class="shot-cap"><span class="no">03</span><div><h4>充电 · 曲线、电价与记录</h4><p>功率曲线用绿色语义色；分时电价未配置时给出解释与入口；记录列表 5 条，选中行红底高亮；未闭环记录以琥珀色提示，并在详情区显示缺失原因而非空坐标系。</p></div></figcaption>
+      </figure>
+
+      <figure class="shot" style="margin:0">
+        <div class="browser">
+          <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">tesla-insight-v3.html · 电池</span></div>
+          <img src="screenshots/pc-battery.png" alt="PC 电池界面">
+        </div>
+        <figcaption class="shot-cap"><span class="no">04</span><div><h4>电池 · 健康度与估算透明化</h4><p>SOH 大数值 + 低置信标签 + 3 次采样曲线；容量估算逐条列出 4 次充电的 ΔkWh / ΔSOC；充电习惯、能耗温度、续航达成三张卡片补齐解释性结论。</p></div></figcaption>
+      </figure>
+
+      <figure class="shot" style="margin:0">
+        <div class="browser">
+          <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">tesla-insight-v3.html · 统计</span></div>
+          <img src="screenshots/pc-stats.png" alt="PC 统计界面">
+        </div>
+        <figcaption class="shot-cap"><span class="no">05</span><div><h4>统计 · 趋势与结构</h4><p>14 日里程趋势作为主图，出行时段与城市足迹做分布，成本与驾驶概况做汇总，单次充电电量与月报导出收尾。所有图表共用同一套网格、圆角与提示层。</p></div></figcaption>
+      </figure>
+
+      <figure class="shot" style="margin:0">
+        <div class="browser">
+          <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">tesla-insight-v3.html · 车辆与设置</span></div>
+          <img src="screenshots/pc-settings.png" alt="PC 设置界面">
+        </div>
+        <figcaption class="shot-cap"><span class="no">06</span><div><h4>车辆与设置 · 系统能力边界</h4><p>车辆页明确“只读数据源 / 需 Fleet API”的能力边界；设置页把数据源、同步频率、数据质量、外观偏好、Fleet 授权与关于组织为 6 张等宽卡片，危险操作使用红色描边按钮。</p></div></figcaption>
+      </figure>
+    </div>
+
+    <div class="light-band">
+      <div class="shot-grid" style="align-items:center">
+        <figure class="shot" style="margin:0">
+          <div class="browser">
+            <div class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">tesla-insight-v3.html · 总览 · 浅色</span></div>
+            <img src="screenshots/pc-overview-light.png" alt="PC 总览浅色界面">
+          </div>
+        </figure>
+        <div style="padding:0 12px">
+          <div class="sub-label">Light Theme · Porcelain</div>
+          <h3 style="font-size:26px;font-weight:650;letter-spacing:-.025em;margin-top:10px">同一套结构，换一种材质</h3>
+          <p style="font-size:13px;color:var(--muted);line-height:1.9;margin-top:12px">亮色不是把暗色反过来：页面底色用暖瓷白 #F5F5F2，卡片回到纯白并用两层极浅投影建立浮起感；描边从“白色 7.5%”切换为“黑色 8%”，文字从 #F4F4F6 切换为 #0C0C10；品牌红压暗至 #D51A20，保证白底上的对比度与点击确定性。</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.9;margin-top:10px">侧栏激活项改为纯白卡片 + 红色左边条；图表网格改为 7% 黑，数据色全部换用亮色语义版本（#1E62CC / #0A8660 / #946008）。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 09 App 原型 ================= -->
+<section class="section" id="app">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">09 / APP</div>
+      <div>
+        <h2 class="sec-title"><small>Mobile Prototype · 390 × 844</small>App 端界面原型</h2>
+        <p class="sec-lead">App 端不是 PC 的缩小版：它有自己的导航（底部 5 Tab）、自己的标题层级（大标题 + 红色 eyebrow）、自己的详情范式（全屏右滑页 + 返回）与弹层（底部抽屉）。总览首屏把“车现在怎么样”放在最前面，其余信息按卡片节奏向下滚动。</p>
+      </div>
+    </div>
+
+    <div class="gallery-note">
+      <span><b>390 × 844</b>iPhone 逻辑分辨率</span>
+      <span><b>5 Tab</b>总览 / 行程 / 充电 / 电池 / 统计</span>
+      <span><b>44px+</b>最小触控热区</span>
+      <span><b>2×</b>以下截图均为 2x 导出</span>
+    </div>
+
+    <div class="app-grid">
+      <div class="app-item">
+        <img src="screenshots/app-overview.png" alt="App 总览深色">
+        <div class="cap"><b><em>01</em>总览</b><span>大标题 + 提醒条 + Hero 卡片；三段时间里程与三个行动在一屏内完成。</span></div>
+      </div>
+      <div class="app-item">
+        <img src="screenshots/app-overview-light.png" alt="App 总览浅色">
+        <div class="cap"><b><em>02</em>总览 · 浅色</b><span>暖瓷白底 + 纯白卡片；状态栏、Tab 栏与图表随主题同步切换。</span></div>
+      </div>
+      <div class="app-item">
+        <img src="screenshots/app-drives.png" alt="App 行程列表">
+        <div class="cap"><b><em>03</em>行程 · 列表</b><span>筛选 chips 一行排布；按日分组，选中行红底高亮，整行可点。</span></div>
+      </div>
+      <div class="app-item">
+        <img src="screenshots/app-drives-detail.png" alt="App 行程详情">
+        <div class="cap"><b><em>04</em>行程 · 全屏详情</b><span>右滑进入，返回按钮 + 吸顶标题；8 项指标 2 列、轨迹图、车速曲线一屏读完。</span></div>
+      </div>
+      <div class="app-item">
+        <img src="screenshots/app-charging.png" alt="App 充电列表">
+        <div class="cap"><b><em>05</em>充电 · 列表</b><span>记录前置、电价后置；长标题两行展示不截断，实时充电演示入口保留。</span></div>
+      </div>
+      <div class="app-item">
+        <img src="screenshots/app-charging-detail.png" alt="App 充电详情">
+        <div class="cap"><b><em>06</em>充电 · 全屏详情</b><span>功率曲线 + 3 项指标 + 地点 / 时段 / 类型，补齐移动端列表背后的上下文。</span></div>
+      </div>
+      <div class="app-item">
+        <img src="screenshots/app-battery.png" alt="App 电池">
+        <div class="cap"><b><em>07</em>电池</b><span>SOH 大数值与曲线；容量估算逐条列出；充电习惯用环形图表达 25% 直流占比。</span></div>
+      </div>
+      <div class="app-item">
+        <img src="screenshots/app-stats.png" alt="App 统计">
+        <div class="cap"><b><em>08</em>统计</b><span>14 日趋势按 3 天步进标签；出行时段、城市、成本、月报依次展开。</span></div>
+      </div>
+    </div>
+
+    <div class="check-grid" style="margin-top:30px">
+      <div class="check"><b>子页面：车辆 / 设置</b>顶栏出现返回按钮，Tab 栏保留但无激活项；返回后回到进入前的 Tab，不丢失滚动位置与选中项。</div>
+      <div class="check"><b>详情页转场</b>详情层相对内容区绝对定位，右滑 360ms 进入；覆盖 Tab 栏与顶栏，状态栏保持可见，返回后列表状态不变。</div>
+      <div class="check"><b>待补全记录</b>缺少 end_date 的充电记录进入详情后不画空图表，而是居中说明原因并指向“设置 → 数据质量 → 重算”。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10 落地 ================= -->
+<section class="section" id="handoff" style="background:#EDEDE8">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-no">10 / HANDOFF</div>
+      <div>
+        <h2 class="sec-title"><small>Delivery &amp; Tokens</small>交付物与实现说明</h2>
+        <p class="sec-lead">交互原型为单文件 HTML（内嵌 Manrope WOFF2，无构建依赖），支持 PC / App、深 / 浅主题、四种数据状态与全部原有交互；下方为关键令牌与原型参数，可直接交给前端落地。</p>
+      </div>
+    </div>
+
+    <div class="hand-grid">
+      <pre class="code"><span class="c">/* Tesla Insight V3 · Core Tokens */</span>
+<span class="k">:root</span> {
+  <span class="c">/* dark */</span>
+  <span class="k">--bg</span>: <span class="v">#060607</span>;        <span class="k">--bg-elev</span>: <span class="v">#0B0B0D</span>;
+  <span class="k">--surface</span>: <span class="v">#111113</span>;   <span class="k">--surface-2</span>: <span class="v">#17171A</span>;
+  <span class="k">--line</span>: <span class="v">rgba(255,255,255,.075)</span>;
+  <span class="k">--text</span>: <span class="v">#F4F4F6</span>;      <span class="k">--text-2</span>: <span class="v">#ABABB5</span>;  <span class="k">--text-3</span>: <span class="v">#85858F</span>;
+  <span class="k">--accent</span>: <span class="v">#E82127</span>;    <span class="k">--blue</span>: <span class="v">#5B9DFF</span>;
+  <span class="k">--green</span>: <span class="v">#2ED3A0</span>;     <span class="k">--amber</span>: <span class="v">#F3B04A</span>;
+  <span class="k">--font</span>: <span class="v">"Manrope","Noto Sans SC",sans-serif</span>;
+  <span class="k">--r-card</span>: <span class="n">22px</span>;        <span class="k">--r-ctl</span>: <span class="n">11px</span>;
+  <span class="k">--ease</span>: <span class="v">cubic-bezier(.22,.61,.36,1)</span>;
+}
+<span class="c">/* light override */</span>
+<span class="k">body.theme-light</span> {
+  <span class="k">--bg-elev</span>: <span class="v">#F5F5F2</span>;    <span class="k">--surface</span>: <span class="v">#FFFFFF</span>;
+  <span class="k">--text</span>: <span class="v">#0C0C10</span>;      <span class="k">--accent</span>: <span class="v">#D51A20</span>;
+  <span class="k">--green</span>: <span class="v">#0A8660</span>;      <span class="k">--blue</span>: <span class="v">#1E62CC</span>;  <span class="k">--amber</span>: <span class="v">#946008</span>;
+}</pre>
+
+      <div>
+        <div class="filelist">
+          <div class="f"><b>tesla-insight-v3.html</b><span>可交互高保真原型 · 单文件 · 174 KB</span></div>
+          <div class="f"><b>design-spec.html</b><span>本设计规范文档（当前页面）</span></div>
+          <div class="f"><b>screenshots/</b><span>PC 1440×1000 / App 780×1688 @2x 导出图</span></div>
+          <div class="f"><b>src/</b><span>base.css · app.css · head/screens/sprite · app.js 源文件</span></div>
+          <div class="f"><b>build.py / build_spec.py</b><span>内联字体与源码，重新生成单文件 HTML</span></div>
+        </div>
+        <div class="check-grid" style="grid-template-columns:1fr 1fr;margin-top:16px">
+          <div class="check"><b>原型参数</b><code>?mode=pc|app</code> · <code>?theme=dark|light</code> · <code>?screen=drives</code> · <code>?detail=1</code> · <code>?live=1</code> · <code>?chrome=0</code></div>
+          <div class="check"><b>已还原交互</b>7 页路由与 1–7 快捷键、行程 / 充电联动、筛选、实时充电演示、分时电价保存、同步 / 刷新 Toast、授权与危险操作弹层、骨架 / 空 / 错误三态、Esc 关闭、移动端返回与详情转场。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <span><b>Tesla Insight V3</b> · Obsidian Minimal Design System</span>
+    <span>PC 1440 · App 390 × 844 · Dark / Light · 2026.12</span>
+  </div>
+</footer>
+
+</body>
+</html>

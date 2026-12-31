@@ -1,0 +1,51 @@
+{
+  "name": "tesla-insight",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.31.0",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "pnpm prisma:generate && pnpm --filter @tesla-insight/shared build && pnpm -r --workspace-concurrency=1 typecheck",
+    "arch:check": "depcruise apps packages --config .dependency-cruiser.cjs",
+    "prisma:validate": "pnpm --filter @tesla-insight/api exec prisma validate",
+    "prisma:generate": "pnpm --filter @tesla-insight/api exec prisma generate",
+    "prisma:migrate": "pnpm --filter @tesla-insight/api exec prisma migrate deploy",
+    "check:schema": "node scripts/check-schema.mjs",
+    "check:sql": "node scripts/check-sql.mjs",
+    "check:names": "node scripts/check-names.mjs",
+    "check:metrics": "node scripts/check-metrics.mjs",
+    "test": "pnpm prisma:generate && pnpm --filter @tesla-insight/shared build && pnpm -r --workspace-concurrency=1 test",
+    "build": "pnpm prisma:generate && pnpm -r --workspace-concurrency=1 build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "commitlint": "commitlint --edit",
+    "auth:hash": "node scripts/hash-password.mjs",
+    "gate": "pnpm lint && pnpm typecheck && pnpm arch:check && pnpm prisma:validate && pnpm check:schema && pnpm check:sql && pnpm check:names && pnpm check:metrics && pnpm check:openapi && pnpm test && pnpm check:coverage && pnpm build",
+    "start": "pnpm build && pnpm --filter @tesla-insight/api start",
+    "serve": "pnpm --filter @tesla-insight/api start",
+    "pm2:start": "pm2 start ecosystem.config.cjs",
+    "backup:app": "node scripts/backup-app.mjs",
+    "check:openapi": "node scripts/check-openapi.mjs",
+    "openapi:generate": "node scripts/generate-openapi.mjs",
+    "check:coverage": "node scripts/check-coverage.mjs",
+    "e2e": "node scripts/e2e/run-e2e.mjs"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "4.1.12",
+    "dependency-cruiser": "^18.9.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^4.1.12"
+  }
+}

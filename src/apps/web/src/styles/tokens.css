@@ -1,0 +1,112 @@
+/**
+ * 设计令牌 —— 唯一色彩/字号来源（规范 §6）。
+ * 取值来源：design/prototype/src/base.css（曜石极简 · Obsidian Minimal）。
+ * 禁止在组件内硬编码色值与字号；浅色主题通过 <html data-theme="light"> 切换。
+ */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../assets/fonts/manrope-latin.woff2') format('woff2');
+}
+
+:root {
+  --font:
+    'Manrope', 'Noto Sans SC', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
+
+  /* ---- dark (default) ---- */
+  --bg: #060607;
+  --bg-elev: #0b0b0d;
+  --surface: #111113;
+  --surface-2: #17171a;
+  --surface-3: #212125;
+  --line: rgba(255, 255, 255, 0.075);
+  --line-2: rgba(255, 255, 255, 0.15);
+
+  --text: #f4f4f6;
+  --text-2: #ababb5;
+  --text-3: #85858f;
+
+  --accent: #e82127;
+  --accent-2: #ff4349;
+  --accent-soft: rgba(232, 33, 39, 0.11);
+  --accent-line: rgba(232, 33, 39, 0.34);
+  --blue: #5b9dff;
+  --blue-soft: rgba(91, 157, 255, 0.11);
+  --blue-line: rgba(91, 157, 255, 0.28);
+  --green: #2ed3a0;
+  --green-soft: rgba(46, 211, 160, 0.1);
+  --green-line: rgba(46, 211, 160, 0.28);
+  --amber: #f3b04a;
+  --amber-soft: rgba(243, 176, 74, 0.1);
+  --amber-line: rgba(243, 176, 74, 0.28);
+
+  --chart-grid: rgba(255, 255, 255, 0.06);
+  --chart-axis: #85858f;
+  --inset: rgba(255, 255, 255, 0.035);
+  --inset-2: rgba(255, 255, 255, 0.065);
+  --tl-on: rgba(255, 255, 255, 0.17);
+  --tl-off: rgba(255, 255, 255, 0.065);
+  --tip-bg: #1a1a1e;
+  --stage: #040405;
+
+  --shadow-card: none;
+  --shadow-pop: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --sk: rgba(255, 255, 255, 0.055);
+  --sk-hi: rgba(255, 255, 255, 0.1);
+  --scroll-thumb: rgba(255, 255, 255, 0.14);
+
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+:root[data-theme='light'] {
+  /* 高级白（Porcelain White）：暖瓷白底 + 纯白卡片 + 墨色文字 + 保时捷红点缀 */
+  --bg: #f3f1ed;
+  --bg-elev: #faf9f6;
+  --surface: #ffffff;
+  --surface-2: #f7f5f1;
+  --surface-3: #edeae4;
+  --line: rgba(26, 23, 18, 0.075);
+  --line-2: rgba(26, 23, 18, 0.15);
+
+  --text: #17161b;
+  --text-2: #514f5a;
+  --text-3: #726f7b;
+
+  --accent: #cf1b22;
+  --accent-2: #e1262d;
+  --accent-soft: rgba(207, 27, 34, 0.07);
+  --accent-line: rgba(207, 27, 34, 0.26);
+  --blue: #1c5cc4;
+  --blue-soft: rgba(28, 92, 196, 0.08);
+  --blue-line: rgba(28, 92, 196, 0.24);
+  --green: #067a58;
+  --green-soft: rgba(6, 122, 88, 0.08);
+  --green-line: rgba(6, 122, 88, 0.24);
+  --amber: #8a5906;
+  --amber-soft: rgba(138, 89, 6, 0.09);
+  --amber-line: rgba(138, 89, 6, 0.25);
+
+  --chart-grid: rgba(26, 23, 18, 0.07);
+  --chart-axis: #726f7b;
+  --inset: rgba(26, 23, 18, 0.035);
+  --inset-2: rgba(26, 23, 18, 0.065);
+  --tl-on: rgba(26, 23, 18, 0.21);
+  --tl-off: rgba(26, 23, 18, 0.07);
+  --tip-bg: #ffffff;
+  --stage: #ebe8e2;
+
+  --shadow-card:
+    0 1px 1px rgba(26, 23, 18, 0.035), 0 10px 30px rgba(26, 23, 18, 0.05),
+    0 0 0 1px rgba(26, 23, 18, 0.015);
+  --shadow-pop: 0 24px 64px rgba(26, 23, 18, 0.18);
+  --sk: rgba(26, 23, 18, 0.055);
+  --sk-hi: rgba(255, 255, 255, 0.8);
+  --scroll-thumb: rgba(26, 23, 18, 0.18);
+}

@@ -1,0 +1,2850 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Tesla Insight API",
+    "version": "0.1.0",
+    "description": "个人 TeslaMate 数据分析应用 API 契约（G14：与 Express 路由及 packages/shared DTO 同源校验）。"
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "tags": [
+    {
+      "name": "告警"
+    },
+    {
+      "name": "鉴权"
+    },
+    {
+      "name": "电池"
+    },
+    {
+      "name": "车辆基础"
+    },
+    {
+      "name": "通道"
+    },
+    {
+      "name": "充电"
+    },
+    {
+      "name": "电价配置"
+    },
+    {
+      "name": "远程命令"
+    },
+    {
+      "name": "行程"
+    },
+    {
+      "name": "地理"
+    },
+    {
+      "name": "保养"
+    },
+    {
+      "name": "设置"
+    },
+    {
+      "name": "统计"
+    },
+    {
+      "name": "同步"
+    },
+    {
+      "name": "健康检查"
+    }
+  ],
+  "paths": {
+    "/api/v1/alerts": {
+      "get": {
+        "tags": [
+          "告警"
+        ],
+        "summary": "GET /api/v1/alerts",
+        "operationId": "get_api_v1_alerts",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts/evaluate": {
+      "post": {
+        "tags": [
+          "告警"
+        ],
+        "summary": "POST /api/v1/alerts/evaluate",
+        "operationId": "post_api_v1_alerts_evaluate",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts/rules": {
+      "get": {
+        "tags": [
+          "告警"
+        ],
+        "summary": "GET /api/v1/alerts/rules",
+        "operationId": "get_api_v1_alerts_rules",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts/rules/{code}": {
+      "put": {
+        "tags": [
+          "告警"
+        ],
+        "summary": "PUT /api/v1/alerts/rules/{code}",
+        "operationId": "put_api_v1_alerts_rules_code",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts/{id}/acknowledge": {
+      "post": {
+        "tags": [
+          "告警"
+        ],
+        "summary": "POST /api/v1/alerts/{id}/acknowledge",
+        "operationId": "post_api_v1_alerts_id_acknowledge",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/status": {
+      "get": {
+        "tags": [
+          "鉴权"
+        ],
+        "summary": "GET /api/v1/auth/status",
+        "operationId": "get_api_v1_auth_status",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": [
+          "鉴权"
+        ],
+        "summary": "POST /api/v1/auth/login",
+        "operationId": "post_api_v1_auth_login",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "tags": [
+          "鉴权"
+        ],
+        "summary": "POST /api/v1/auth/logout",
+        "operationId": "post_api_v1_auth_logout",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/battery/overview": {
+      "get": {
+        "tags": [
+          "电池"
+        ],
+        "summary": "GET /api/v1/battery/overview",
+        "operationId": "get_api_v1_battery_overview",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/battery/snapshots/capture": {
+      "post": {
+        "tags": [
+          "电池"
+        ],
+        "summary": "POST /api/v1/battery/snapshots/capture",
+        "operationId": "post_api_v1_battery_snapshots_capture",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/battery/profile": {
+      "put": {
+        "tags": [
+          "电池"
+        ],
+        "summary": "PUT /api/v1/battery/profile",
+        "operationId": "put_api_v1_battery_profile",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cars": {
+      "get": {
+        "tags": [
+          "车辆基础"
+        ],
+        "summary": "GET /api/v1/cars",
+        "operationId": "get_api_v1_cars",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cars/{id}/status": {
+      "get": {
+        "tags": [
+          "车辆基础"
+        ],
+        "summary": "GET /api/v1/cars/{id}/status",
+        "operationId": "get_api_v1_cars_id_status",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/channels/status": {
+      "get": {
+        "tags": [
+          "通道"
+        ],
+        "summary": "GET /api/v1/channels/status",
+        "operationId": "get_api_v1_channels_status",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/channels/test": {
+      "post": {
+        "tags": [
+          "通道"
+        ],
+        "summary": "POST /api/v1/channels/test",
+        "operationId": "post_api_v1_channels_test",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/charges": {
+      "get": {
+        "tags": [
+          "充电"
+        ],
+        "summary": "GET /api/v1/charges",
+        "operationId": "get_api_v1_charges",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/charges/analysis": {
+      "get": {
+        "tags": [
+          "充电"
+        ],
+        "summary": "GET /api/v1/charges/analysis",
+        "operationId": "get_api_v1_charges_analysis",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/charges/{id}": {
+      "get": {
+        "tags": [
+          "充电"
+        ],
+        "summary": "GET /api/v1/charges/{id}",
+        "operationId": "get_api_v1_charges_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/charges/{id}/cost": {
+      "put": {
+        "tags": [
+          "充电"
+        ],
+        "summary": "PUT /api/v1/charges/{id}/cost",
+        "operationId": "put_api_v1_charges_id_cost",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "充电"
+        ],
+        "summary": "DELETE /api/v1/charges/{id}/cost",
+        "operationId": "delete_api_v1_charges_id_cost",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/charging-cost/status": {
+      "get": {
+        "tags": [
+          "电价配置"
+        ],
+        "summary": "GET /api/v1/charging-cost/status",
+        "operationId": "get_api_v1_charging_cost_status",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/charging-cost/geofences": {
+      "get": {
+        "tags": [
+          "电价配置"
+        ],
+        "summary": "GET /api/v1/charging-cost/geofences",
+        "operationId": "get_api_v1_charging_cost_geofences",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "电价配置"
+        ],
+        "summary": "POST /api/v1/charging-cost/geofences",
+        "operationId": "post_api_v1_charging_cost_geofences",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/charging-cost/geofences/{id}": {
+      "put": {
+        "tags": [
+          "电价配置"
+        ],
+        "summary": "PUT /api/v1/charging-cost/geofences/{id}",
+        "operationId": "put_api_v1_charging_cost_geofences_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "电价配置"
+        ],
+        "summary": "DELETE /api/v1/charging-cost/geofences/{id}",
+        "operationId": "delete_api_v1_charging_cost_geofences_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/charging-cost/tou-rates": {
+      "get": {
+        "tags": [
+          "电价配置"
+        ],
+        "summary": "GET /api/v1/charging-cost/tou-rates",
+        "operationId": "get_api_v1_charging_cost_tou_rates",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "电价配置"
+        ],
+        "summary": "POST /api/v1/charging-cost/tou-rates",
+        "operationId": "post_api_v1_charging_cost_tou_rates",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/charging-cost/tou-rates/{id}": {
+      "put": {
+        "tags": [
+          "电价配置"
+        ],
+        "summary": "PUT /api/v1/charging-cost/tou-rates/{id}",
+        "operationId": "put_api_v1_charging_cost_tou_rates_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "电价配置"
+        ],
+        "summary": "DELETE /api/v1/charging-cost/tou-rates/{id}",
+        "operationId": "delete_api_v1_charging_cost_tou_rates_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/charging-cost/settings": {
+      "get": {
+        "tags": [
+          "电价配置"
+        ],
+        "summary": "GET /api/v1/charging-cost/settings",
+        "operationId": "get_api_v1_charging_cost_settings",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "电价配置"
+        ],
+        "summary": "PUT /api/v1/charging-cost/settings",
+        "operationId": "put_api_v1_charging_cost_settings",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/command/catalog": {
+      "get": {
+        "tags": [
+          "远程命令"
+        ],
+        "summary": "GET /api/v1/command/catalog",
+        "operationId": "get_api_v1_command_catalog",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/command/{carId}": {
+      "post": {
+        "tags": [
+          "远程命令"
+        ],
+        "summary": "POST /api/v1/command/{carId}",
+        "operationId": "post_api_v1_command_carId",
+        "parameters": [
+          {
+            "name": "carId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/command/logs": {
+      "get": {
+        "tags": [
+          "远程命令"
+        ],
+        "summary": "GET /api/v1/command/logs",
+        "operationId": "get_api_v1_command_logs",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drives": {
+      "get": {
+        "tags": [
+          "行程"
+        ],
+        "summary": "GET /api/v1/drives",
+        "operationId": "get_api_v1_drives",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drives/tags": {
+      "get": {
+        "tags": [
+          "行程"
+        ],
+        "summary": "GET /api/v1/drives/tags",
+        "operationId": "get_api_v1_drives_tags",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drives/compare": {
+      "get": {
+        "tags": [
+          "行程"
+        ],
+        "summary": "GET /api/v1/drives/compare",
+        "operationId": "get_api_v1_drives_compare",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drives/{id}/annotation": {
+      "put": {
+        "tags": [
+          "行程"
+        ],
+        "summary": "PUT /api/v1/drives/{id}/annotation",
+        "operationId": "put_api_v1_drives_id_annotation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "行程"
+        ],
+        "summary": "DELETE /api/v1/drives/{id}/annotation",
+        "operationId": "delete_api_v1_drives_id_annotation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drives/{id}/similar": {
+      "get": {
+        "tags": [
+          "行程"
+        ],
+        "summary": "GET /api/v1/drives/{id}/similar",
+        "operationId": "get_api_v1_drives_id_similar",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/drives/{id}": {
+      "get": {
+        "tags": [
+          "行程"
+        ],
+        "summary": "GET /api/v1/drives/{id}",
+        "operationId": "get_api_v1_drives_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/location/heatmap": {
+      "get": {
+        "tags": [
+          "地理"
+        ],
+        "summary": "GET /api/v1/location/heatmap",
+        "operationId": "get_api_v1_location_heatmap",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/location/frequent-places": {
+      "get": {
+        "tags": [
+          "地理"
+        ],
+        "summary": "GET /api/v1/location/frequent-places",
+        "operationId": "get_api_v1_location_frequent_places",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/location/regions": {
+      "get": {
+        "tags": [
+          "地理"
+        ],
+        "summary": "GET /api/v1/location/regions",
+        "operationId": "get_api_v1_location_regions",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/location/stay-points": {
+      "get": {
+        "tags": [
+          "地理"
+        ],
+        "summary": "GET /api/v1/location/stay-points",
+        "operationId": "get_api_v1_location_stay_points",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/location/stay-points/name": {
+      "put": {
+        "tags": [
+          "地理"
+        ],
+        "summary": "PUT /api/v1/location/stay-points/name",
+        "operationId": "put_api_v1_location_stay_points_name",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/location/charging-places": {
+      "get": {
+        "tags": [
+          "地理"
+        ],
+        "summary": "GET /api/v1/location/charging-places",
+        "operationId": "get_api_v1_location_charging_places",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/maintenance": {
+      "get": {
+        "tags": [
+          "保养"
+        ],
+        "summary": "GET /api/v1/maintenance",
+        "operationId": "get_api_v1_maintenance",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "保养"
+        ],
+        "summary": "POST /api/v1/maintenance",
+        "operationId": "post_api_v1_maintenance",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/maintenance/{id}": {
+      "put": {
+        "tags": [
+          "保养"
+        ],
+        "summary": "PUT /api/v1/maintenance/{id}",
+        "operationId": "put_api_v1_maintenance_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "保养"
+        ],
+        "summary": "DELETE /api/v1/maintenance/{id}",
+        "operationId": "delete_api_v1_maintenance_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings/map-config": {
+      "get": {
+        "tags": [
+          "设置"
+        ],
+        "summary": "GET /api/v1/settings/map-config",
+        "operationId": "get_api_v1_settings_map_config",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings/connections": {
+      "get": {
+        "tags": [
+          "设置"
+        ],
+        "summary": "GET /api/v1/settings/connections",
+        "operationId": "get_api_v1_settings_connections",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings/data-quality": {
+      "get": {
+        "tags": [
+          "设置"
+        ],
+        "summary": "GET /api/v1/settings/data-quality",
+        "operationId": "get_api_v1_settings_data_quality",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stats/overview": {
+      "get": {
+        "tags": [
+          "统计"
+        ],
+        "summary": "GET /api/v1/stats/overview",
+        "operationId": "get_api_v1_stats_overview",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stats/report": {
+      "get": {
+        "tags": [
+          "统计"
+        ],
+        "summary": "GET /api/v1/stats/report",
+        "operationId": "get_api_v1_stats_report",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stats/trend": {
+      "get": {
+        "tags": [
+          "统计"
+        ],
+        "summary": "GET /api/v1/stats/trend",
+        "operationId": "get_api_v1_stats_trend",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stats/export/drives.csv": {
+      "get": {
+        "tags": [
+          "统计"
+        ],
+        "summary": "GET /api/v1/stats/export/drives.csv",
+        "operationId": "get_api_v1_stats_export_drives_csv",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/stats/export/charges.csv": {
+      "get": {
+        "tags": [
+          "统计"
+        ],
+        "summary": "GET /api/v1/stats/export/charges.csv",
+        "operationId": "get_api_v1_stats_export_charges_csv",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sync/status": {
+      "get": {
+        "tags": [
+          "同步"
+        ],
+        "summary": "GET /api/v1/sync/status",
+        "operationId": "get_api_v1_sync_status",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sync/refresh": {
+      "post": {
+        "tags": [
+          "同步"
+        ],
+        "summary": "POST /api/v1/sync/refresh",
+        "operationId": "post_api_v1_sync_refresh",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "健康检查"
+        ],
+        "summary": "GET /api/v1/health",
+        "operationId": "get_api_v1_health",
+        "responses": {
+          "200": {
+            "description": "成功（统一包络 { code, message, data, requestId }）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "失败（AppError 统一错误响应）",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApiEnvelope": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "data",
+          "requestId"
+        ],
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "0 表示成功；非 0 为业务错误码"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {},
+          "requestId": {
+            "type": "string"
+          }
+        }
+      },
+      "AlertAcknowledgeResponse": {
+        "x-shared-type": "AlertAcknowledgeResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 AlertAcknowledgeResponse"
+      },
+      "AlertEvaluateResponse": {
+        "x-shared-type": "AlertEvaluateResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 AlertEvaluateResponse"
+      },
+      "AlertItem": {
+        "x-shared-type": "AlertItem",
+        "description": "packages/shared/src/types/dto.ts 导出的 AlertItem"
+      },
+      "AlertRuleCode": {
+        "x-shared-type": "AlertRuleCode",
+        "description": "packages/shared/src/types/dto.ts 导出的 AlertRuleCode"
+      },
+      "AlertRuleItem": {
+        "x-shared-type": "AlertRuleItem",
+        "description": "packages/shared/src/types/dto.ts 导出的 AlertRuleItem"
+      },
+      "AlertRuleUpdateRequest": {
+        "x-shared-type": "AlertRuleUpdateRequest",
+        "description": "packages/shared/src/types/dto.ts 导出的 AlertRuleUpdateRequest"
+      },
+      "AlertRulesResponse": {
+        "x-shared-type": "AlertRulesResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 AlertRulesResponse"
+      },
+      "AlertSeverity": {
+        "x-shared-type": "AlertSeverity",
+        "description": "packages/shared/src/types/dto.ts 导出的 AlertSeverity"
+      },
+      "AlertsResponse": {
+        "x-shared-type": "AlertsResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 AlertsResponse"
+      },
+      "AuthStatusResponse": {
+        "x-shared-type": "AuthStatusResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 AuthStatusResponse"
+      },
+      "BatteryCapacitySample": {
+        "x-shared-type": "BatteryCapacitySample",
+        "description": "packages/shared/src/types/dto.ts 导出的 BatteryCapacitySample"
+      },
+      "BatteryCaptureResponse": {
+        "x-shared-type": "BatteryCaptureResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 BatteryCaptureResponse"
+      },
+      "BatteryOverviewResponse": {
+        "x-shared-type": "BatteryOverviewResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 BatteryOverviewResponse"
+      },
+      "BatteryProfileResponse": {
+        "x-shared-type": "BatteryProfileResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 BatteryProfileResponse"
+      },
+      "BatteryProfileUpdateRequest": {
+        "x-shared-type": "BatteryProfileUpdateRequest",
+        "description": "packages/shared/src/types/dto.ts 导出的 BatteryProfileUpdateRequest"
+      },
+      "BatterySohPoint": {
+        "x-shared-type": "BatterySohPoint",
+        "description": "packages/shared/src/types/dto.ts 导出的 BatterySohPoint"
+      },
+      "CarListResponse": {
+        "x-shared-type": "CarListResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 CarListResponse"
+      },
+      "CarStatusResponse": {
+        "x-shared-type": "CarStatusResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 CarStatusResponse"
+      },
+      "CarSummary": {
+        "x-shared-type": "CarSummary",
+        "description": "packages/shared/src/types/dto.ts 导出的 CarSummary"
+      },
+      "ChannelKind": {
+        "x-shared-type": "ChannelKind",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChannelKind"
+      },
+      "ChannelStatusResponse": {
+        "x-shared-type": "ChannelStatusResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChannelStatusResponse"
+      },
+      "ChannelTestRequest": {
+        "x-shared-type": "ChannelTestRequest",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChannelTestRequest"
+      },
+      "ChannelTestResponse": {
+        "x-shared-type": "ChannelTestResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChannelTestResponse"
+      },
+      "ChargeAnalysisHourBucket": {
+        "x-shared-type": "ChargeAnalysisHourBucket",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChargeAnalysisHourBucket"
+      },
+      "ChargeAnalysisResponse": {
+        "x-shared-type": "ChargeAnalysisResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChargeAnalysisResponse"
+      },
+      "ChargeAnalysisStation": {
+        "x-shared-type": "ChargeAnalysisStation",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChargeAnalysisStation"
+      },
+      "ChargeAnalysisSummary": {
+        "x-shared-type": "ChargeAnalysisSummary",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChargeAnalysisSummary"
+      },
+      "ChargeAnalysisTypeShare": {
+        "x-shared-type": "ChargeAnalysisTypeShare",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChargeAnalysisTypeShare"
+      },
+      "ChargeCostInfo": {
+        "x-shared-type": "ChargeCostInfo",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChargeCostInfo"
+      },
+      "ChargeDetail": {
+        "x-shared-type": "ChargeDetail",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChargeDetail"
+      },
+      "ChargeListItem": {
+        "x-shared-type": "ChargeListItem",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChargeListItem"
+      },
+      "ChargeListResponse": {
+        "x-shared-type": "ChargeListResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChargeListResponse"
+      },
+      "ChargeSample": {
+        "x-shared-type": "ChargeSample",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChargeSample"
+      },
+      "ChargeType": {
+        "x-shared-type": "ChargeType",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChargeType"
+      },
+      "ChargingCostStatus": {
+        "x-shared-type": "ChargingCostStatus",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChargingCostStatus"
+      },
+      "ChargingGeofenceItem": {
+        "x-shared-type": "ChargingGeofenceItem",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChargingGeofenceItem"
+      },
+      "ChargingGeofenceListResponse": {
+        "x-shared-type": "ChargingGeofenceListResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChargingGeofenceListResponse"
+      },
+      "ChargingGeofenceUpsertRequest": {
+        "x-shared-type": "ChargingGeofenceUpsertRequest",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChargingGeofenceUpsertRequest"
+      },
+      "ChargingPlace": {
+        "x-shared-type": "ChargingPlace",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChargingPlace"
+      },
+      "ChargingPlacesResponse": {
+        "x-shared-type": "ChargingPlacesResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChargingPlacesResponse"
+      },
+      "ChargingSettingsResponse": {
+        "x-shared-type": "ChargingSettingsResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChargingSettingsResponse"
+      },
+      "ChargingSettingsUpdateRequest": {
+        "x-shared-type": "ChargingSettingsUpdateRequest",
+        "description": "packages/shared/src/types/dto.ts 导出的 ChargingSettingsUpdateRequest"
+      },
+      "CommandCatalogItem": {
+        "x-shared-type": "CommandCatalogItem",
+        "description": "packages/shared/src/types/dto.ts 导出的 CommandCatalogItem"
+      },
+      "CommandCatalogResponse": {
+        "x-shared-type": "CommandCatalogResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 CommandCatalogResponse"
+      },
+      "CommandExecuteRequest": {
+        "x-shared-type": "CommandExecuteRequest",
+        "description": "packages/shared/src/types/dto.ts 导出的 CommandExecuteRequest"
+      },
+      "CommandExecuteResponse": {
+        "x-shared-type": "CommandExecuteResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 CommandExecuteResponse"
+      },
+      "CommandLogItem": {
+        "x-shared-type": "CommandLogItem",
+        "description": "packages/shared/src/types/dto.ts 导出的 CommandLogItem"
+      },
+      "CommandLogResult": {
+        "x-shared-type": "CommandLogResult",
+        "description": "packages/shared/src/types/dto.ts 导出的 CommandLogResult"
+      },
+      "CommandLogsResponse": {
+        "x-shared-type": "CommandLogsResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 CommandLogsResponse"
+      },
+      "ConnectionStatusResponse": {
+        "x-shared-type": "ConnectionStatusResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 ConnectionStatusResponse"
+      },
+      "CostOverrideRemovalResponse": {
+        "x-shared-type": "CostOverrideRemovalResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 CostOverrideRemovalResponse"
+      },
+      "CostOverrideRequest": {
+        "x-shared-type": "CostOverrideRequest",
+        "description": "packages/shared/src/types/dto.ts 导出的 CostOverrideRequest"
+      },
+      "CostOverrideResponse": {
+        "x-shared-type": "CostOverrideResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 CostOverrideResponse"
+      },
+      "DataQualityCheck": {
+        "x-shared-type": "DataQualityCheck",
+        "description": "packages/shared/src/types/dto.ts 导出的 DataQualityCheck"
+      },
+      "DataQualityField": {
+        "x-shared-type": "DataQualityField",
+        "description": "packages/shared/src/types/dto.ts 导出的 DataQualityField"
+      },
+      "DataQualityResponse": {
+        "x-shared-type": "DataQualityResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 DataQualityResponse"
+      },
+      "DataQualityTable": {
+        "x-shared-type": "DataQualityTable",
+        "description": "packages/shared/src/types/dto.ts 导出的 DataQualityTable"
+      },
+      "DbConnectionInfo": {
+        "x-shared-type": "DbConnectionInfo",
+        "description": "packages/shared/src/types/dto.ts 导出的 DbConnectionInfo"
+      },
+      "DriveAnnotationRemovalResponse": {
+        "x-shared-type": "DriveAnnotationRemovalResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 DriveAnnotationRemovalResponse"
+      },
+      "DriveAnnotationRequest": {
+        "x-shared-type": "DriveAnnotationRequest",
+        "description": "packages/shared/src/types/dto.ts 导出的 DriveAnnotationRequest"
+      },
+      "DriveAnnotationResponse": {
+        "x-shared-type": "DriveAnnotationResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 DriveAnnotationResponse"
+      },
+      "DriveCompareItem": {
+        "x-shared-type": "DriveCompareItem",
+        "description": "packages/shared/src/types/dto.ts 导出的 DriveCompareItem"
+      },
+      "DriveCompareResponse": {
+        "x-shared-type": "DriveCompareResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 DriveCompareResponse"
+      },
+      "DriveDetail": {
+        "x-shared-type": "DriveDetail",
+        "description": "packages/shared/src/types/dto.ts 导出的 DriveDetail"
+      },
+      "DriveDriving": {
+        "x-shared-type": "DriveDriving",
+        "description": "packages/shared/src/types/dto.ts 导出的 DriveDriving"
+      },
+      "DriveDrivingEvent": {
+        "x-shared-type": "DriveDrivingEvent",
+        "description": "packages/shared/src/types/dto.ts 导出的 DriveDrivingEvent"
+      },
+      "DriveEnergyBreakdown": {
+        "x-shared-type": "DriveEnergyBreakdown",
+        "description": "packages/shared/src/types/dto.ts 导出的 DriveEnergyBreakdown"
+      },
+      "DriveListItem": {
+        "x-shared-type": "DriveListItem",
+        "description": "packages/shared/src/types/dto.ts 导出的 DriveListItem"
+      },
+      "DriveListResponse": {
+        "x-shared-type": "DriveListResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 DriveListResponse"
+      },
+      "DriveListSummary": {
+        "x-shared-type": "DriveListSummary",
+        "description": "packages/shared/src/types/dto.ts 导出的 DriveListSummary"
+      },
+      "DriveMetrics": {
+        "x-shared-type": "DriveMetrics",
+        "description": "packages/shared/src/types/dto.ts 导出的 DriveMetrics"
+      },
+      "DriveSeriesPoint": {
+        "x-shared-type": "DriveSeriesPoint",
+        "description": "packages/shared/src/types/dto.ts 导出的 DriveSeriesPoint"
+      },
+      "DriveSimilarItem": {
+        "x-shared-type": "DriveSimilarItem",
+        "description": "packages/shared/src/types/dto.ts 导出的 DriveSimilarItem"
+      },
+      "DriveSimilarResponse": {
+        "x-shared-type": "DriveSimilarResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 DriveSimilarResponse"
+      },
+      "DriveTagListResponse": {
+        "x-shared-type": "DriveTagListResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 DriveTagListResponse"
+      },
+      "DriveTagSummaryItem": {
+        "x-shared-type": "DriveTagSummaryItem",
+        "description": "packages/shared/src/types/dto.ts 导出的 DriveTagSummaryItem"
+      },
+      "DriveTrackPoint": {
+        "x-shared-type": "DriveTrackPoint",
+        "description": "packages/shared/src/types/dto.ts 导出的 DriveTrackPoint"
+      },
+      "FrequentPlace": {
+        "x-shared-type": "FrequentPlace",
+        "description": "packages/shared/src/types/dto.ts 导出的 FrequentPlace"
+      },
+      "FrequentPlacesResponse": {
+        "x-shared-type": "FrequentPlacesResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 FrequentPlacesResponse"
+      },
+      "HeatmapCell": {
+        "x-shared-type": "HeatmapCell",
+        "description": "packages/shared/src/types/dto.ts 导出的 HeatmapCell"
+      },
+      "HeatmapResponse": {
+        "x-shared-type": "HeatmapResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 HeatmapResponse"
+      },
+      "LatestPosition": {
+        "x-shared-type": "LatestPosition",
+        "description": "packages/shared/src/types/dto.ts 导出的 LatestPosition"
+      },
+      "LoginRequest": {
+        "x-shared-type": "LoginRequest",
+        "description": "packages/shared/src/types/dto.ts 导出的 LoginRequest"
+      },
+      "LoginResponse": {
+        "x-shared-type": "LoginResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 LoginResponse"
+      },
+      "LogoutResponse": {
+        "x-shared-type": "LogoutResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 LogoutResponse"
+      },
+      "MaintenanceItem": {
+        "x-shared-type": "MaintenanceItem",
+        "description": "packages/shared/src/types/dto.ts 导出的 MaintenanceItem"
+      },
+      "MaintenanceListResponse": {
+        "x-shared-type": "MaintenanceListResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 MaintenanceListResponse"
+      },
+      "MaintenanceType": {
+        "x-shared-type": "MaintenanceType",
+        "description": "packages/shared/src/types/dto.ts 导出的 MaintenanceType"
+      },
+      "MaintenanceUpsertRequest": {
+        "x-shared-type": "MaintenanceUpsertRequest",
+        "description": "packages/shared/src/types/dto.ts 导出的 MaintenanceUpsertRequest"
+      },
+      "MapConfigResponse": {
+        "x-shared-type": "MapConfigResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 MapConfigResponse"
+      },
+      "OverviewAlert": {
+        "x-shared-type": "OverviewAlert",
+        "description": "packages/shared/src/types/dto.ts 导出的 OverviewAlert"
+      },
+      "OverviewResponse": {
+        "x-shared-type": "OverviewResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 OverviewResponse"
+      },
+      "PageMeta": {
+        "x-shared-type": "PageMeta",
+        "description": "packages/shared/src/types/dto.ts 导出的 PageMeta"
+      },
+      "RedisConnectionInfo": {
+        "x-shared-type": "RedisConnectionInfo",
+        "description": "packages/shared/src/types/dto.ts 导出的 RedisConnectionInfo"
+      },
+      "RegionFootprint": {
+        "x-shared-type": "RegionFootprint",
+        "description": "packages/shared/src/types/dto.ts 导出的 RegionFootprint"
+      },
+      "RegionFootprintResponse": {
+        "x-shared-type": "RegionFootprintResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 RegionFootprintResponse"
+      },
+      "RemoteCommandName": {
+        "x-shared-type": "RemoteCommandName",
+        "description": "packages/shared/src/types/dto.ts 导出的 RemoteCommandName"
+      },
+      "ReportPeriodInfo": {
+        "x-shared-type": "ReportPeriodInfo",
+        "description": "packages/shared/src/types/dto.ts 导出的 ReportPeriodInfo"
+      },
+      "ReportPeriodKind": {
+        "x-shared-type": "ReportPeriodKind",
+        "description": "packages/shared/src/types/dto.ts 导出的 ReportPeriodKind"
+      },
+      "StatsReportCharge": {
+        "x-shared-type": "StatsReportCharge",
+        "description": "packages/shared/src/types/dto.ts 导出的 StatsReportCharge"
+      },
+      "StatsReportCost": {
+        "x-shared-type": "StatsReportCost",
+        "description": "packages/shared/src/types/dto.ts 导出的 StatsReportCost"
+      },
+      "StatsReportDrive": {
+        "x-shared-type": "StatsReportDrive",
+        "description": "packages/shared/src/types/dto.ts 导出的 StatsReportDrive"
+      },
+      "StatsReportFuelEquivalent": {
+        "x-shared-type": "StatsReportFuelEquivalent",
+        "description": "packages/shared/src/types/dto.ts 导出的 StatsReportFuelEquivalent"
+      },
+      "StatsReportRankedDrive": {
+        "x-shared-type": "StatsReportRankedDrive",
+        "description": "packages/shared/src/types/dto.ts 导出的 StatsReportRankedDrive"
+      },
+      "StatsReportResponse": {
+        "x-shared-type": "StatsReportResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 StatsReportResponse"
+      },
+      "StatsReportState": {
+        "x-shared-type": "StatsReportState",
+        "description": "packages/shared/src/types/dto.ts 导出的 StatsReportState"
+      },
+      "StatsReportTempBucket": {
+        "x-shared-type": "StatsReportTempBucket",
+        "description": "packages/shared/src/types/dto.ts 导出的 StatsReportTempBucket"
+      },
+      "StatsReportTempConsumption": {
+        "x-shared-type": "StatsReportTempConsumption",
+        "description": "packages/shared/src/types/dto.ts 导出的 StatsReportTempConsumption"
+      },
+      "StatsTrendPoint": {
+        "x-shared-type": "StatsTrendPoint",
+        "description": "packages/shared/src/types/dto.ts 导出的 StatsTrendPoint"
+      },
+      "StatsTrendResponse": {
+        "x-shared-type": "StatsTrendResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 StatsTrendResponse"
+      },
+      "StatusTimelineSegment": {
+        "x-shared-type": "StatusTimelineSegment",
+        "description": "packages/shared/src/types/dto.ts 导出的 StatusTimelineSegment"
+      },
+      "StayPointClusterItem": {
+        "x-shared-type": "StayPointClusterItem",
+        "description": "packages/shared/src/types/dto.ts 导出的 StayPointClusterItem"
+      },
+      "StayPointNameRequest": {
+        "x-shared-type": "StayPointNameRequest",
+        "description": "packages/shared/src/types/dto.ts 导出的 StayPointNameRequest"
+      },
+      "StayPointsResponse": {
+        "x-shared-type": "StayPointsResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 StayPointsResponse"
+      },
+      "SyncRefreshResponse": {
+        "x-shared-type": "SyncRefreshResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 SyncRefreshResponse"
+      },
+      "SyncStateItem": {
+        "x-shared-type": "SyncStateItem",
+        "description": "packages/shared/src/types/dto.ts 导出的 SyncStateItem"
+      },
+      "SyncStatusResponse": {
+        "x-shared-type": "SyncStatusResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 SyncStatusResponse"
+      },
+      "TouBreakdownSegment": {
+        "x-shared-type": "TouBreakdownSegment",
+        "description": "packages/shared/src/types/dto.ts 导出的 TouBreakdownSegment"
+      },
+      "TouRateItem": {
+        "x-shared-type": "TouRateItem",
+        "description": "packages/shared/src/types/dto.ts 导出的 TouRateItem"
+      },
+      "TouRateListResponse": {
+        "x-shared-type": "TouRateListResponse",
+        "description": "packages/shared/src/types/dto.ts 导出的 TouRateListResponse"
+      },
+      "TouRateUpsertRequest": {
+        "x-shared-type": "TouRateUpsertRequest",
+        "description": "packages/shared/src/types/dto.ts 导出的 TouRateUpsertRequest"
+      },
+      "TrendGranularity": {
+        "x-shared-type": "TrendGranularity",
+        "description": "packages/shared/src/types/dto.ts 导出的 TrendGranularity"
+      }
+    }
+  }
+}
